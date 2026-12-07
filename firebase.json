@@ -59,6 +59,26 @@
           "source": "/fire/**",
           "destination": "/the-fire",
           "type": 301
+        },
+        {
+          "source": "/advent",
+          "destination": "https://vitalos-advent.pages.dev",
+          "type": 302
+        },
+        {
+          "source": "/advent-vitalpaket",
+          "destination": "https://vitalos-advent.pages.dev",
+          "type": 302
+        },
+        {
+          "source": "/angebot/advent",
+          "destination": "https://vitalos-advent.pages.dev",
+          "type": 302
+        },
+        {
+          "source": "/angebote/advent",
+          "destination": "https://vitalos-advent.pages.dev",
+          "type": 302
         }
       ],
       "rewrites": [
