@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Datenschutzerklärung der 6Pack App – Firebase Auth, Firestore, Cloud Storage.">
+  <title>Datenschutz | 6Pack App</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%235eead4' font-family='Arial' font-weight='bold'%3E6P%3C/text%3E%3C/svg%3E">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--bg:#0a0a0a;--panel:#141414;--line:#2a2a2a;--ink:#f5f5f5;--muted:#a3a3a3;--accent:#5eead4}
+    body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7;min-height:100vh}
+    .wrap{width:min(92%,720px);margin:0 auto;padding:32px 0}
+    header{display:flex;align-items:center;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--line);margin-bottom:28px}
+    .brand-mark{width:32px;height:32px;border-radius:8px;background:var(--accent);color:#0a0a0a;display:grid;place-items:center;font-weight:800;font-size:14px}
+    h1{font-size:28px;margin-bottom:6px}
+    .updated{font-size:13px;color:var(--muted);margin-bottom:24px}
+    h2{font-size:18px;margin:24px 0 8px;color:var(--accent)}
+    p{margin-bottom:12px;color:#d4d4d4;font-size:15px}
+    address{font-style:normal;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0;font-size:15px}
+    a{color:var(--accent)}
+    ul{margin:8px 0 12px 20px;color:#d4d4d4;font-size:15px}
+    li{margin-bottom:6px}
+    .back{display:inline-block;margin-top:24px;color:var(--muted);text-decoration:none;font-size:14px}
+    .back:hover{color:var(--ink)}
+    footer{margin-top:32px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="brand-mark">6P</span>
+    <strong>6Pack App</strong>
+  </header>
+
+  <main>
+    <h1>Datenschutzerklärung</h1>
+    <p class="updated">Stand: Dezember 2026 · Gilt für die 6Pack Android-App (at.vitalos.sixpack) und die Web-App unter vos-6pack.web.app</p>
+
+    <h2>1. Verantwortlicher</h2>
+    <address>
+      Daniel Nimmrichter<br>
+      Wien, Österreich<br>
+      E-Mail: <a href="mailto:nimmdaniel@gmail.com">nimmdaniel@gmail.com</a>
+    </address>
+
+    <h2>2. Welche Daten die App verarbeitet</h2>
+    <p>Die 6Pack App nutzt <strong>Firebase (Google Ireland Ltd.)</strong> für Login, Datensynchronisation und Fotospeicher. Konkret:</p>
+    <ul>
+      <li><strong>Firebase Authentication:</strong> E-Mail-Adresse und Passwort (verschlüsselt) bei Registrierung/Login, alternativ Google-Konto. Die Anmeldung ist optional – die App funktioniert auch ohne Login lokal.</li>
+      <li><strong>Cloud Firestore:</strong> Workout-Verläufe, Trainingsfortschritt, Favoriten und Einstellungen, sofern du eingeloggt bist. Pfad: <code>sixpackUsers/{uid}/…</code> – nur du hast Zugriff auf deine Daten.</li>
+      <li><strong>Cloud Storage:</strong> Selfie-Fotos, die du in der App aufnimmst. Pfad: <code>sixpackSelfies/{uid}/…</code> – ebenfalls nur für dich zugänglich.</li>
+      <li><strong>Lokale Daten:</strong> Ohne Login speichert die App alles lokal auf deinem Gerät (LocalStorage/IndexedDB). Diese Daten verlassen dein Gerät nicht.</li>
+    </ul>
+
+    <h2>3. Rechtsgrundlage</h2>
+    <p>Die Verarbeitung erfolgt zur Vertragserfüllung (Bereitstellung der App-Funktionen, Art. 6 Abs. 1 lit. b DSGVO) bzw. mit deiner Einwilligung beim Login (Art. 6 Abs. 1 lit. a DSGVO). Du kannst jederzeit dein Konto in der App löschen (Einstellungen → Konto löschen) – damit werden alle deine Cloud-Daten entfernt.</p>
+
+    <h2>4. Datenübertragung in Drittländer</h2>
+    <p>Google Firebase ist nach dem <strong>EU-US Data Privacy Framework</strong> zertifiziert. Die Übertragung erfolgt verschlüsselt (TLS). Serverstandorte: EU (Frankfurt) bzw. weltweit según Google-Konfiguration.</p>
+
+    <h2>5. Speicherdauer</h2>
+    <p>Lokale Daten bleiben auf deinem Gerät, bis du die App deinstallierst oder die Daten löschst. Cloud-Daten bleiben gespeichert, bis du dein Konto löschst oder einzelne Inhalte entfernst.</p>
+
+    <h2>6. Deine Rechte</h2>
+    <p>Du hast Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch (Art. 15–21 DSGVO). Kontakt: <a href="mailto:nimmdaniel@gmail.com">nimmdaniel@gmail.com</a></p>
+    <p>Beschwerderecht bei der <strong>Österreichischen Datenschutzbehörde</strong>: Barichgasse 40–42, 1030 Wien – <a href="https://www.dsb.gv.at" target="_blank" rel="noreferrer">dsb.gv.at</a></p>
+
+    <h2>7. Sicherheit</h2>
+    <p>Firestore- und Storage-Regeln erlauben Zugriff nur für den jeweiligen Eigentümer (uid). ID-Tokens werden nur als Bearer-Header übertragen, nie in URLs. Debug-APKs sind nicht für den Play Store gedacht und werden nicht öffentlich beworben.</p>
+
+    <a class="back" href="/6pack.html">← Zurück zur 6Pack App</a>
+  </main>
+
+  <footer>
+    6Pack App · Vitaltraining mit Daniel · <a href="/datenschutz.html">Website-Datenschutz</a> · <a href="/impressum.html">Impressum</a>
+  </footer>
+</div>
+</body>
+</html>

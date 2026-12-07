@@ -3,74 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#071c30">
-  <meta name="description" content="6Pack Promise: geführte Core-Workouts mit Timer, Sprachansagen, Übungsdetails und Trainingsfortschritt. Android APK zum Download verfügbar.">
-  <title>6Pack Promise | Vitaltraining mit Daniel</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23061a2d'/%3E%3Cpath d='M14 39c8-13 17-19 36-16-8 2-14 7-18 15-5-3-11-3-18 1Z' fill='%2345f0d0'/%3E%3C/svg%3E">
-  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="6Pack App – Core-Training mit Timer, Sprachansagen und Workout-Runner. Jetzt als Android APK zum Download.">
+  <title>6Pack App – Download | Vitaltraining</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%235eead4' font-family='Arial' font-weight='bold'%3E6P%3C/text%3E%3C/svg%3E">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --bg:#0a0a0a; --panel:#141414; --card:#1a1a1a; --line:#2a2a2a;
+      --ink:#f5f5f5; --muted:#a3a3a3; --accent:#5eead4; --accent2:#f59e0b;
+      --radius:16px;
+    }
+    body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+    .wrap{width:min(92%,720px);margin:0 auto;padding:40px 0}
+    header{display:flex;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:32px}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:600}
+    .brand-mark{width:32px;height:32px;border-radius:8px;background:var(--accent);color:#0a0a0a;display:grid;place-items:center;font-weight:800;font-size:14px}
+    nav{display:flex;gap:20px;font-size:14px}
+    nav a{color:var(--muted);text-decoration:none}
+    nav a:hover{color:var(--ink)}
+    .hero{text-align:center;padding:32px 0}
+    .badge{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:13px;color:var(--accent);margin-bottom:20px}
+    h1{font-size:clamp(36px,8vw,56px);line-height:1.1;letter-spacing:-0.02em;margin-bottom:16px}
+    h1 em{color:var(--accent);font-style:normal}
+    .lead{color:var(--muted);font-size:18px;max-width:520px;margin:0 auto 32px}
+    .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-size:16px;font-weight:600;text-decoration:none;transition:transform .15s,box-shadow .15s;border:1px solid transparent}
+    .btn:active{transform:scale(.97)}
+    .btn-primary{background:var(--accent);color:#0a0a0a}
+    .btn-primary:hover{box-shadow:0 0 30px rgba(94,234,212,.25)}
+    .btn-secondary{background:var(--card);color:var(--ink);border-color:var(--line)}
+    .btn-secondary:hover{border-color:var(--accent)}
+    .meta{font-size:13px;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:40px 0}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+    .card h3{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+    .card h3 .dot{width:8px;height:8px;border-radius:50%;background:var(--accent)}
+    .card p{font-size:14px;color:var(--muted)}
+    .install{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin:24px 0}
+    .install h2{font-size:18px;margin-bottom:14px}
+    .install ol{list-style:none;counter-reset:step}
+    .install li{counter-increment:step;display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:15px;color:var(--muted)}
+    .install li:last-child{border:none}
+    .install li::before{content:counter(step);flex-shrink:0;width:28px;height:28px;border-radius:50%;background:var(--accent);color:#0a0a0a;display:grid;place-items:center;font-weight:700;font-size:13px}
+    .install li b{color:var(--ink)}
+    .alt{ text-align:center;margin-top:24px;font-size:14px;color:var(--muted)}
+    .alt a{color:var(--accent);text-decoration:none}
+    footer{margin-top:auto;padding:20px 0;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    footer a{color:var(--muted);text-decoration:none;margin-left:16px}
+    @media(max-width:480px){.cta-row{flex-direction:column;align-items:stretch}.btn{justify-content:center}}
+  </style>
 </head>
-<body class="vitalos-page">
-<header class="nav">
-  <a class="brand" href="/"><span class="brand-mark">D</span><span>Daniel <b>Vitaltraining</b></span></a>
-  <nav aria-label="Hauptnavigation">
-    <a href="/">Vitaltraining</a><a href="/vitalos.html">VitalOS</a><a href="/6pack.html" aria-current="page">6Pack</a>
-    <a class="nav-cta" href="mailto:nimmdaniel@gmail.com?subject=Frage%20zu%206Pack">Frage stellen</a>
-  </nav>
-  <button class="menu" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
-</header>
-<main>
-  <section class="os-hero">
-    <div class="os-intro">
-      <p class="eyebrow">6Pack Promise · Geführtes Core-Training</p>
-      <h1>Stark im Core.<br><em>Schritt für Schritt.</em></h1>
-      <p class="os-lead">6Pack begleitet dich mit klar aufgebauten Bauch- und Rumpf-Workouts. Timer und Sprachansagen führen durch die Übungen und lassen dich bei deiner Einheit bleiben.</p>
-      <a class="button primary" href="https://vos-6pack.web.app" target="_blank" rel="noopener">6Pack öffnen <span>↗</span></a>
-      <a class="button" href="https://github.com/nimmsel23/6pack-dev/releases/download/android-latest/6pack-app-debug.apk" download="6pack-app-debug.apk">📱 APK herunterladen</a>
-    </div>
-    <aside class="os-connection" aria-label="Das bietet 6Pack">
-      <span class="os-symbol">6<span>PACK</span></span>
-      <p class="eyebrow">Dein Training. Dein Rhythmus.</p>
-      <h2>Fokus<br><span>·</span><br>Bewegung</h2>
-      <p>Übungen · Timer · Ansagen · Fortschritt</p>
-    </aside>
-  </section>
-  <section class="os-features">
-    <div class="section-label"><span>01</span> Eine Einheit, die dich führt</div>
-    <div class="os-heading">
-      <h2>Weniger überlegen.<br><span>Einfach loslegen.</span></h2>
-      <p>Du wählst dein Workout und der Runner übernimmt den Ablauf. Übungsdauer, Satzpausen und Übergänge sind direkt in der Einheit organisiert.</p>
-    </div>
-    <div class="nutrition-grid">
-      <article><span>01</span><h3>Geführte Workouts</h3><p>Ein strukturierter Trainingsablauf führt dich Übung für Übung durch deine Core-Einheit.</p></article>
-      <article><span>02</span><h3>Timer & Sprachansagen</h3><p>Der Runner sagt Übung und Dauer an und begleitet die Wechsel mit einem klaren Countdown.</p></article>
-      <article><span>03</span><h3>Übungen verstehen</h3><p>Öffne vor dem Training Übungsdetails mit Bewegungsanleitungen und passenden Videos, sofern verfügbar.</p></article>
-      <article><span>04</span><h3>Dranbleiben</h3><p>Tracke deine Trainingstage, speichere Workouts als Favoriten und aktiviere Erinnerungen, wenn sie dir helfen.</p></article>
-    </div>
-  </section>
-  <section class="os-access">
-    <div>
-      <p class="eyebrow">Teil deines Trainingswegs</p>
-      <h2>Dein Core-Training.<br><em>Direkt startklar.</em></h2>
-      <p>6Pack lässt sich im Browser nutzen und als Web-App auf dem Startbildschirm ablegen. Mit Anmeldung kann dein Trainingsfortschritt synchronisiert werden. Die Verfügbarkeit einzelner Videos offline hängt von der jeweiligen Übung ab.</p>
-    </div>
-    <div class="os-access-action">
-      <a class="button primary" href="https://vos-6pack.web.app" target="_blank" rel="noopener">Workout starten <span>↗</span></a>
-      <a class="button" href="https://github.com/nimmsel23/6pack-dev/releases/download/android-latest/6pack-app-debug.apk" download="6pack-app-debug.apk">📱 APK für Android</a>
-      <a href="/vitalos.html">Mehr über VitalOS ↗</a>
-    </div>
-  </section>
-</main>
-<footer>
-  <a class="brand" href="/"><span class="brand-mark">D</span><span>Daniel <b>Vitaltraining</b></span></a>
-  <p>Fitness · Ernährung · Entspannung · Prävention</p>
-  <div class="footer-links">
-    <a href="mailto:nimmdaniel@gmail.com">nimmdaniel@gmail.com</a>
-    <nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav>
-  </div>
-</footer>
-<script type="module" src="/app.js"></script>
-<script type="module" src="/consent.js"></script>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/"><span class="brand-mark">6P</span><span>6Pack <b>App</b></span></a>
+    <nav>
+      <a href="/">Vitaltraining</a>
+      <a href="/vitalos.html">VitalOS</a>
+      <a href="https://vos-6pack.web.app" target="_blank" rel="noopener">Web-App ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge">📱 Android APK · v1.0 Debug</span>
+      <h1>6Pack App<br><em>Core-Training.</em></h1>
+      <p class="lead">Geführte Workouts mit Timer, Sprachansagen und Übungsvideos. Installiere die App auf deinem Android-Gerät – oder nutze sie direkt im Browser.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/6pack-app-debug.apk" download="6pack-app.apk">⬇️ APK herunterladen</a>
+        <a class="btn btn-secondary" href="https://vos-6pack.web.app" target="_blank" rel="noopener">🌐 Im Browser öffnen ↗</a>
+      </div>
+      <p class="meta">~5 MB · Android 7.0+ · Debug-Build</p>
+    </section>
+
+    <section class="cards">
+      <div class="card"><h3><span class="dot"></span>Workout-Runner</h3><p>Timer, Sprachansagen (30s/10s-Cues) und automatischer Ablauf durch jedes Workout.</p></div>
+      <div class="card"><h3><span class="dot"></span>Übungskatalog</h3><p>32 Übungen mit Details, Muskelgruppen und Videos – auch offline zwischengespeichert.</p></div>
+      <div class="card"><h3><span class="dot"></span>Cloud-Sync</h3><p>Firebase-Login: Workouts, Fortschritt und Selfies geräteübergreifend synchronisieren.</p></div>
+      <div class="card"><h3><span class="dot"></span>Selfie-Galerie</h3><p>Foto-Dokumentation mit Firestore-Sync – Fortschrittsfotos sicher speichern.</p></div>
+    </section>
+
+    <section class="install">
+      <h2>📲 Installation auf Android</h2>
+      <ol>
+        <li><span><b>APK herunterladen</b> – oben auf „APK herunterladen" klicken</span></li>
+        <li><span><b>„Unbekannte Quellen" aktivieren</b> – Einstellungen → Sicherheit → Install aus unbekannten Quellen erlauben</span></li>
+        <li><span><b>APK öffnen & installieren</b> – Datei antippen, „Installieren" bestätigen</span></li>
+        <li><span><b>App starten</b> – „6Pack" erscheint im App-Menü</span></li>
+      </ol>
+    </section>
+
+    <p class="alt">Kein Android? → <a href="https://vos-6pack.web.app" target="_blank" rel="noopener">Im Browser nutzen (vos-6pack.web.app) ↗</a></p>
+  </main>
+
+  <footer>
+    <span>6Pack App · Vitaltraining mit Daniel</span>
+    <span>
+      <a href="mailto:nimmdaniel@gmail.com">Kontakt</a>
+      <a href="/6pack-datenschutz.html">Datenschutz</a>
+      <a href="/impressum.html">Impressum</a>
+    </span>
+  </footer>
+</div>
 </body>
 </html>
