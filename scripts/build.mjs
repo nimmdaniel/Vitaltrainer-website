@@ -1,15 +1,17 @@
-// Build: src/ -> dist/ (einziger Output, deployt nach Cloudflare Pages)
-// Firebase-Hosting-Regeln (redirects/headers/rewrites) werden als _redirects/_headers uebernommen.
-import { cp, mkdir, readFile, rm, stat, writeFile } from "node:fs/promises";
+// Build: astro build (public/ + src/pages -> dist/), danach Aliases + _redirects/_headers
+import { cp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const source = resolve(root, "src");
 const output = resolve(root, "dist");
 
-await rm(output, { recursive: true, force: true });
-await mkdir(output, { recursive: true });
-await cp(source, output, { recursive: true });
+// 1. Astro-Build (statischer Output nach dist/)
+const astro = spawnSync(process.execPath, [resolve(root, "node_modules/astro/bin/astro.mjs"), "build"], {
+  cwd: root,
+  stdio: "inherit",
+});
+if (astro.status) process.exit(astro.status ?? 1);
 
 for (const required of [
   "index.html",
@@ -22,7 +24,7 @@ for (const required of [
   await stat(resolve(output, required));
 }
 
-// Alias-Pfade für /the-fire
+// 2. Alias-Pfade für /the-fire
 const theFireSrc = resolve(output, "produkte/the-fire");
 for (const alias of ["the-fire", "angebote/the-fire", "angebot/the-fire"]) {
   const dest = resolve(output, alias);
@@ -30,7 +32,7 @@ for (const alias of ["the-fire", "angebote/the-fire", "angebot/the-fire"]) {
   await cp(theFireSrc, dest, { recursive: true });
 }
 
-// Firebase-Regeln -> Cloudflare Pages _redirects/_headers
+// 3. Firebase-Regeln -> Cloudflare Pages _redirects/_headers
 const firebase = JSON.parse(await readFile(resolve(root, "firebase.hosting.json"), "utf8"));
 
 const lines = [];
