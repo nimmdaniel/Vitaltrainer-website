@@ -1,8 +1,8 @@
-// Pflicht-Bausteine der Trainer-Core-Seiten (ChatGPT-Pakete landingpage/ + vitalos/ ausgenommen).
+// Pflicht-Bausteine der Trainer-Core-Seiten (Unterseiten vitalos/ und produkte/ ausgenommen).
 import { readdir, readFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 
-const src = resolve(import.meta.dirname, "..", "src");
+const src = resolve(import.meta.dirname, "..", "public");
 const read = (f) => readFile(join(src, f), "utf8");
 const corePages = (await readdir(src)).filter((f) => f.endsWith(".html") && f !== "vitalos.html");
 const errors = [];
@@ -28,9 +28,10 @@ for (const f of ["consent.js", "firebase-analytics.js", "app.js", "assets/hero.p
   await readFile(join(src, f)).catch(() => errors.push(`${f} fehlt`));
 }
 
-for (const f of ["landingpage/index.html", "vitalos/index.html", "vitalos.html"]) {
+// landingpage/ wurde mit der Astro-Umstrukturierung aufgelöst (One-Pager ist in index.html aufgegangen).
+for (const f of ["vitalos/index.html", "vitalos.html"]) {
   await readFile(join(src, f)).catch(() => errors.push(`${f} fehlt (GPT-Import: npm run build bzw. sync)`));
 }
 
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
-console.log(`Invarianten ok (${corePages.length} Core-Seiten + GPT-Pakete)`);
+console.log(`Invarianten ok (${corePages.length} Core-Seiten)`);
