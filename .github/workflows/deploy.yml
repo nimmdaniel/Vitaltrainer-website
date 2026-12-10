@@ -27,7 +27,7 @@ jobs:
           node-version: 22
 
       - name: Build
-        run: npm run check
+        run: npm run build
 
       - name: Deploy
         env:
