@@ -10,7 +10,7 @@
     "dev": "astro dev",
     "build": "node scripts/build.mjs",
     "preview": "node scripts/serve.mjs dist",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name=vitalos --commit-dirty=true"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name=vitaltrainer --commit-dirty=true"
   },
   "devDependencies": {
     "astro": "^7.4.14"
