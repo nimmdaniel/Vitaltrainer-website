@@ -3,6 +3,7 @@ name: Preview Firebase Hosting
 on:
   pull_request:
     paths:
+      - "public/**"
       - "src/**"
       - "scripts/**"
       - "firebase.json"
@@ -22,7 +23,7 @@ jobs:
           node-version: 22
 
       - name: Build
-        run: npm run check
+        run: npm ci && npm run check
 
       - name: Preview-Channel deployen
         env:

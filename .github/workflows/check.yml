@@ -16,5 +16,6 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
-      - run: for f in src/*.js scripts/*.mjs; do node --check "$f"; done
+      - run: npm ci
+      - run: for f in public/*.js public/*.mjs scripts/*.mjs; do [ -e "$f" ] && node --check "$f"; done
       - run: npm run check
