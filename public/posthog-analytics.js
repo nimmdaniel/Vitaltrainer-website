@@ -22,8 +22,8 @@ if (LIVE_HOSTS.includes(location.hostname)) {
   // Wird nur nach "Zustimmen" geladen → Einwilligung liegt vor; älteren Opt-out-Stand (z. B. nach Widerruf) zurücksetzen.
   posthog.opt_in_capturing();
 
-  // site_id pro Domain (Audit Vitaltrainer-website#4): beide Domains teilen sich ein Hosting.
-  posthog.register({ site_id: location.hostname.endsWith("vitalos.at") ? "web_vitalos" : "web_dtv" });
+  // site_id pro Domain + Umgebung (Audit Vitaltrainer-website#4, Event-Definition #6): beide Domains teilen sich ein Hosting.
+  posthog.register({ site_id: location.hostname.endsWith("vitalos.at") ? "web_vitalos" : "web_dtv", environment: "production" });
 
   // Queue analog vtTrackQueue: Events vor SDK-Start puffern (z. B. offer_viewed aus app.js, siehe #6).
   const queued = window.vtPostHogQueue || [];
