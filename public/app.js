@@ -19,6 +19,11 @@ const track = (name, params = {}) => {
   if (window.vtTrack) window.vtTrack(name, params);
   else if (localStorage.getItem("analytics-consent") === "granted") (window.vtTrackQueue ||= []).push([name, params]);
 };
+// PostHog (EU-Projekt 372818, Vitaltrainer-website#6): gleiche Consent-Gate, eigener Event-Kanon.
+const trackPH = (name, params = {}) => {
+  if (window.vtPostHog) window.vtPostHog(name, params);
+  else if (localStorage.getItem("analytics-consent") === "granted") (window.vtPostHogQueue ||= []).push([name, params]);
+};
 
 document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
@@ -26,7 +31,10 @@ document.addEventListener("click", (event) => {
   const href = link.getAttribute("href") || "";
   if (href.startsWith("tel:")) track("contact_click", { method: "phone" });
   else if (href.startsWith("mailto:")) track("contact_click", { method: "email" });
-  if (link.dataset.cta) track("cta_click", { cta: link.dataset.cta });
+  if (link.dataset.cta) {
+    track("cta_click", { cta: link.dataset.cta });
+    trackPH("offer_cta_clicked", { offer_id: "dienstleistungsangebot", cta: link.dataset.cta });
+  }
   const topic = link.dataset.topic;
   const message = document.querySelector('#contact-form textarea[name="message"]');
   if (topic && message && !message.value.trim()) {
@@ -36,7 +44,10 @@ document.addEventListener("click", (event) => {
 });
 
 const contactForm = document.getElementById("contact-form");
-contactForm?.addEventListener("focusin", () => track("contact_form_start"), { once: true });
+contactForm?.addEventListener("focusin", () => {
+  track("contact_form_start");
+  trackPH("contact_started", { form: "kontakt" });
+}, { once: true });
 // Für den Newsletter ist die E-Mail Pflicht, sonst nicht.
 contactForm?.newsletter?.addEventListener("change", () => {
   contactForm.email.required = contactForm.newsletter.checked;
@@ -55,12 +66,17 @@ contactForm?.addEventListener("submit", () => {
   if (contactForm.src) contactForm.src.value = requestSource();
   if (contactForm.page) contactForm.page.value = location.pathname;
   track("generate_lead", { form: "kontakt", newsletter: contactForm.newsletter?.checked ? "ja" : "nein" });
+  trackPH("lead_submitted", { form: "kontakt", newsletter: contactForm.newsletter?.checked ? "ja" : "nein" });
 });
 
 const pricing = document.querySelector("#dienstleistungsangebot, .service-pricing");
 if (pricing && "IntersectionObserver" in window) {
   const seen = new IntersectionObserver((entries) => {
-    if (entries.some((e) => e.isIntersecting)) { track("view_pricing"); seen.disconnect(); }
+    if (entries.some((e) => e.isIntersecting)) {
+      track("view_pricing");
+      trackPH("offer_viewed", { offer_id: "dienstleistungsangebot" });
+      seen.disconnect();
+    }
   }, { threshold: 0.4 });
   seen.observe(pricing);
 }

@@ -46,7 +46,10 @@ function selectOffer(key) {
   document.querySelector('#timeline-bundle').closest('li').classList.toggle('selected', key === 'bundle');
 }
 
-document.querySelectorAll('input[name="package"]').forEach(input => input.addEventListener('change', () => selectOffer(input.value)));
+document.querySelectorAll('input[name="package"]').forEach(input => input.addEventListener('change', () => {
+  selectOffer(input.value);
+  trackPH("offer_cta_clicked", { offer_id: "the_fire", cta: "paket", package: input.value });
+}));
 
 document.querySelectorAll('[data-day]').forEach(button => button.addEventListener('click', () => {
   const index = Number(button.dataset.day);
@@ -91,3 +94,18 @@ document.querySelector('#copy-selection').addEventListener('click', async () => 
 });
 
 selectOffer(document.querySelector('input[name="package"]:checked').value);
+
+// PostHog-Events (EU-Projekt 372818, Vitaltrainer-website#6): feuert nur, wenn Analytics per Einwilligung geladen wurde.
+const trackPH = (name, params = {}) => {
+  if (window.vtPostHog) window.vtPostHog(name, params);
+  else if (localStorage.getItem("analytics-consent") === "granted") (window.vtPostHogQueue ||= []).push([name, params]);
+};
+trackPH("offer_viewed", { offer_id: "the_fire" });
+
+// Erstgespräch (Calendly) und Gutschein (Stripe) sind die Angebots-CTAs.
+document.querySelectorAll('a[href*="calendly.com"], a[href*="buy.stripe.com"]').forEach(link => link.addEventListener('click', () => {
+  trackPH("offer_cta_clicked", {
+    offer_id: "the_fire",
+    cta: link.id || (link.href.includes("calendly.com") ? "erstgespraech" : "gutschein")
+  });
+}));
