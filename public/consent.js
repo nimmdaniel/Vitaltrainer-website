@@ -1,4 +1,4 @@
-// Einwilligung für Firebase Analytics: ohne "Zustimmen" wird firebase-analytics.js nie geladen.
+// Einwilligung für Analytics (Firebase Analytics + PostHog EU): ohne "Zustimmen" wird keins von beiden geladen.
 const KEY = "analytics-consent";
 const MEASUREMENT_ID = "G-WF4MC0VMV8";
 
@@ -9,13 +9,17 @@ const write = (value) => {
   try { localStorage.setItem(KEY, value); } catch { /* ohne Speicher fragen wir eben erneut */ }
 };
 
-const loadAnalytics = () => import("/firebase-analytics.js");
+const loadAnalytics = () => {
+  import("/firebase-analytics.js");
+  import("/posthog-analytics.js");
+};
 
 const revoke = () => {
   window[`ga-disable-${MEASUREMENT_ID}`] = true;
+  window.posthog?.opt_out_capturing?.(); // PostHog: Erfassung stoppen, Opt-out bleibt gespeichert
   for (const cookie of document.cookie.split(";")) {
     const name = cookie.split("=")[0].trim();
-    if (name.startsWith("_ga")) document.cookie = `${name}=; Max-Age=0; path=/`;
+    if (name.startsWith("_ga") || name.startsWith("_ph_")) document.cookie = `${name}=; Max-Age=0; path=/`;
   }
 };
 
@@ -33,7 +37,7 @@ const showBanner = () => {
   banner.setAttribute("role", "dialog");
   banner.setAttribute("aria-label", "Datenschutz-Einstellung");
   banner.innerHTML =
-    '<p>Ich messe, wie die Seite genutzt wird (Firebase Analytics) – nur mit deinem Okay. ' +
+    '<p>Ich messe, wie die Seite genutzt wird (Firebase Analytics + PostHog, EU) – nur mit deinem Okay. ' +
     '<a href="/datenschutz.html">Mehr dazu</a></p>' +
     '<div><button type="button" data-choice="denied">Ablehnen</button>' +
     '<button type="button" data-choice="granted">Zustimmen</button></div>';
