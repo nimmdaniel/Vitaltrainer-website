@@ -1,5 +1,4 @@
-# Cloudflare Pages — Landingpage (daniel-nimmrichter / dist-landingpage)
-# Firebase Hosting für diese Site bleibt parallel bestehen.
-name = "daniel-nimmrichter"
+# Cloudflare Pages — vitalos.at (ehemals Firebase Hosting daniel-vitaltrainer.web.app)
+name = "vitalos"
 compatibility_date = "2026-12-01"
-pages_build_output_dir = "dist-landingpage"
+pages_build_output_dir = "dist"
