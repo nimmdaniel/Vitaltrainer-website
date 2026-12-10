@@ -8,10 +8,10 @@ const offers = {
   },
   bundle: {
     title: '4×4-Bundle', duration: '4 Blöcke à 4 Wochen',
-    description: 'Vier Trainingsblöcke mit einem Progressionsgespräch nach jedem Block.',
-    status: 'Auf Anfrage', price: 'Ab 1.600 €',
+    description: 'Zu Beginn jedes Monatszyklus trainierst du viermal live mit Daniel — insgesamt 16 Live-Einheiten, inklusive der großen Grundübungen.',
+    status: 'Erhältlich', price: '1.600 €',
     disclosure: 'Besprich das Bundle und den Trainingsstart mit Daniel im Erstgespräch.',
-    text: 'Ich interessiere mich für das THE FIRE 4×4-Bundle ab 1.600 €. Ich möchte die vier Trainingsblöcke und die Progression mit Daniel besprechen. Unverbindliches Interesse – keine Buchung.'
+    text: 'Ich interessiere mich für das THE FIRE 4×4-Bundle (vier Monate, 16 Live-Einheiten inklusive der großen Grundübungen) für 1.600 €. Ich möchte den Trainingsstart mit Daniel besprechen. Unverbindliches Interesse – keine Buchung.'
   }
 };
 const days = [
