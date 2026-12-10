@@ -1,10 +1,23 @@
 // Build: astro build (public/ + src/pages -> dist/), danach Aliases + _redirects/_headers
-import { cp, readFile, rm, stat, writeFile } from "node:fs/promises";
+import { cp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
 const output = resolve(root, "dist");
+
+// 0. THE-FIRE-Seite aus dem Produkt-Repo-Submodul syncen (website/src/page/ -> src/pages + public/)
+const theFirePageSrc = resolve(root, "produkte/the-fire/website/src/page/produkte/the-fire");
+const theFirePageDest = resolve(root, "src/pages/produkte/the-fire");
+await rm(theFirePageDest, { recursive: true, force: true });
+await rm(resolve(root, "public/produkte/the-fire"), { recursive: true, force: true });
+for (const entry of await readdir(theFirePageSrc)) {
+  if (entry.endsWith(".astro")) {
+    await cp(resolve(theFirePageSrc, entry), resolve(theFirePageDest, entry));
+  } else {
+    await cp(resolve(theFirePageSrc, entry), resolve(root, "public/produkte/the-fire", entry));
+  }
+}
 
 // 1. Astro-Build (statischer Output nach dist/)
 const astro = spawnSync(process.execPath, [resolve(root, "node_modules/astro/bin/astro.mjs"), "build"], {

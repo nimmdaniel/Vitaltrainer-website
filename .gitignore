@@ -12,3 +12,7 @@ dist-landingpage/
 .vercel/
 /RESULTS.md
 .wrangler/
+
+# THE-FIRE Seite wird zur Build-Zeit aus dem Submodul produkte/the-fire/ kopiert
+/src/pages/produkte/the-fire/
+/public/produkte/the-fire/

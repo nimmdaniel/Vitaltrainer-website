@@ -1,0 +1,3 @@
+[submodule "produkte/the-fire"]
+	path = produkte/the-fire
+	url = https://github.com/nimmdaniel/the-fire-4x4-transformation.git
