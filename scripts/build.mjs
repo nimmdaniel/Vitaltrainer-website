@@ -53,6 +53,30 @@ for (const slug of await readdir(resolve(output, "produkte"))) {
   }
 }
 
+// 2b. Cloudflare Web Analytics Beacon injizieren (anonym, cookie-los, consent-frei).
+//     Läuft nur, wenn CF_WEB_ANALYTICS_TOKEN gesetzt ist (lokal via env, CI via Secret).
+const cfToken = process.env.CF_WEB_ANALYTICS_TOKEN;
+if (cfToken) {
+  const beacon = `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfToken}"}'></script>`;
+  const inject = async (dir) => {
+    for (const e of await readdir(dir, { withFileTypes: true })) {
+      const p = resolve(dir, e.name);
+      if (e.isDirectory()) await inject(p);
+      else if (e.name.endsWith(".html")) {
+        const html = await readFile(p, "utf8");
+        if (!html.includes("cloudflareinsights")) {
+          // Platzierung: head bevorzugt (defer), sonst body/html/Ende — manche Seiten (z. B. VitalOS-Datenschutz) haben kein <head>
+          const at = ["</head>", "</body>", "</html>"].find((tag) => html.includes(tag));
+          const out = at ? html.replace(at, `${beacon}\n${at}`) : `${html}\n${beacon}\n`;
+          await writeFile(p, out);
+        }
+      }
+    }
+  };
+  await inject(output);
+  console.log("Cloudflare Web Analytics Beacon injiziert");
+}
+
 // 3. Firebase-Regeln -> Cloudflare Pages _redirects/_headers
 const firebase = JSON.parse(await readFile(resolve(root, "firebase.hosting.json"), "utf8"));
 
