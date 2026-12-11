@@ -41,6 +41,16 @@
       "permanent": true
     },
     {
+      "source": "/app",
+      "destination": "https://vitalos.web.app",
+      "permanent": false
+    },
+    {
+      "source": "/app/**",
+      "destination": "https://vitalos.web.app",
+      "permanent": false
+    },
+    {
       "source": "/webflow/angebote/the-fire",
       "destination": "https://landingpage-vitaltrainer.webflow.io",
       "permanent": false

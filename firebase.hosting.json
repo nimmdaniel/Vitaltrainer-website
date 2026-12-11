@@ -6,6 +6,16 @@
    "type": 301
   },
   {
+   "source": "/app",
+   "destination": "https://vitalos.web.app",
+   "type": 302
+  },
+  {
+   "source": "/app/**",
+   "destination": "https://vitalos.web.app",
+   "type": 302
+  },
+  {
    "source": "/webflow/angebote/the-fire",
    "destination": "https://landingpage-vitaltrainer.webflow.io",
    "type": 302
