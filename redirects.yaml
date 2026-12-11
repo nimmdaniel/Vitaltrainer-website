@@ -1,0 +1,30 @@
+# Redirects — Quelle der Wahrheit für firebase.json, firebase.hosting.json und vercel.json.
+# wird gespiegelt via: npm run sync:redirects  (Check: scripts/sync-redirects.mjs --check in npm run check)
+# type: 301 = permanent, 302 = temporär
+- source: /vitalos.html
+  destination: /vitalos
+  type: 301
+- source: /webflow/angebote/the-fire
+  destination: https://landingpage-vitaltrainer.webflow.io
+  type: 302
+- source: /webflow/angebote/the-fire/**
+  destination: https://landingpage-vitaltrainer.webflow.io
+  type: 302
+- source: /fire
+  destination: /the-fire
+  type: 301
+- source: /fire/**
+  destination: /the-fire
+  type: 301
+- source: /advent
+  destination: https://vitalos-advent.pages.dev
+  type: 302
+- source: /advent-vitalpaket
+  destination: https://vitalos-advent.pages.dev
+  type: 302
+- source: /angebot/advent
+  destination: https://vitalos-advent.pages.dev
+  type: 302
+- source: /angebote/advent
+  destination: https://vitalos-advent.pages.dev
+  type: 302

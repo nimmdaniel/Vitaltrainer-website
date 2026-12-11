@@ -46,7 +46,7 @@
       "permanent": false
     },
     {
-      "source": "/webflow/angebote/the-fire/:path*",
+      "source": "/webflow/angebote/the-fire/**",
       "destination": "https://landingpage-vitaltrainer.webflow.io",
       "permanent": false
     },
@@ -56,9 +56,29 @@
       "permanent": true
     },
     {
-      "source": "/fire/:path*",
+      "source": "/fire/**",
       "destination": "/the-fire",
       "permanent": true
+    },
+    {
+      "source": "/advent",
+      "destination": "https://vitalos-advent.pages.dev",
+      "permanent": false
+    },
+    {
+      "source": "/advent-vitalpaket",
+      "destination": "https://vitalos-advent.pages.dev",
+      "permanent": false
+    },
+    {
+      "source": "/angebot/advent",
+      "destination": "https://vitalos-advent.pages.dev",
+      "permanent": false
+    },
+    {
+      "source": "/angebote/advent",
+      "destination": "https://vitalos-advent.pages.dev",
+      "permanent": false
     }
   ],
   "rewrites": [
