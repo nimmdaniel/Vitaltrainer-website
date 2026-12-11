@@ -18,9 +18,23 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          submodules: recursive
-          ssh-key: ${{ secrets.THE_FIRE_SUBMODULE_KEY }}
+      - name: Init the-fire submodule (read-only deploy key)
+        env:
+          THE_FIRE_KEY: ${{ secrets.THE_FIRE_SUBMODULE_KEY }}
+        run: |
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$THE_FIRE_KEY" > ~/.ssh/the_fire_key
+          chmod 600 ~/.ssh/the_fire_key
+          {
+            echo "Host github.com-the-fire"
+            echo "  HostName github.com"
+            echo "  User git"
+            echo "  IdentityFile ~/.ssh/the_fire_key"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking accept-new"
+          } >> ~/.ssh/config
+          git config submodule."produkte/the-fire".url git@github.com-the-fire:nimmdaniel/the-fire-4x4-transformation.git
+          git submodule update --init -- produkte/the-fire
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
