@@ -1,6 +1,6 @@
 # Analytics-Standard (Vitaltrainer-Website)
 
-Gültig für vitalos.at / daniel-vitaltrainer.web.app und alle zukünftigen Angebotsseiten. Ziel: messen, welche Angebote Menschen sehen und wo sie Kontakt aufnehmen — nur mit Einwilligung, ohne Replay, ohne Autocapture.
+Gültig für vitalos.at / daniel-vitaltrainer.web.app und alle zukünftigen Angebotsseiten. Ziel: messen, welche Angebote Menschen sehen und wo sie Kontakt aufnehmen — Anzeige-Analyse nur mit Einwilligung, Besucher-Basiszählung anonym ohne Cookies.
 
 ## Architektur
 
@@ -9,9 +9,11 @@ Seite (HTML/Astro)
   └── /consent.js            — Banner, Entscheidung (localStorage "analytics-consent"), lädt nach „Zustimmen":
         ├── /firebase-analytics.js   — GA4 (G-WF4MC0VMV8), window.vtTrack + vtTrackQueue
         └── /posthog-analytics.js    — PostHog EU 372818, window.vtPostHog + vtPostHogQueue
+  └── cloudflareinsights.com/beacon.min.js  — anonyme Besucherzählung, cookie-los, IMMER aktiv
+        (per build.mjs in alle dist/**/*.html injiziert, wenn CF_WEB_ANALYTICS_TOKEN gesetzt)
 ```
 
-- **Keine Requests vor Einwilligung** — beide Loader werden ausschließlich dynamisch nach „Zustimmen" geladen.
+- **Keine Analyse-Requests vor Einwilligung** — beide Loader werden ausschließlich dynamisch nach „Zustimmen" geladen. Ausnahme: der cookie-lose Cloudflare-Beacon (siehe unten) läuft immer, da er keine personenbezogenen Daten verarbeitet.
 - **GA4 bleibt parallel aktiv** — bestehende Events (vtTrack) werden nicht verändert.
 - **Live-Guard:** beide Loader messen nur auf LIVE_HOSTS (daniel-vitaltrainer.web.app, daniel-vitaltrainer.firebaseapp.com, vitalos.at, www.vitalos.at) — Preview/localhost ausgeschlossen.
 - **Widerruf:** `consent.js` stoppt GA4 (`ga-disable-*`, `_ga`-Cookies löschen) und PostHog (`opt_out_capturing`, `_ph_`-Cookies löschen); Banner über `data-consent-open` jederzeit wieder aufrufbar.
@@ -41,6 +43,16 @@ GA4 behält seinen eigenen Kanon (`contact_form_start`, `generate_lead`, `cta_cl
 4. Datenschutz: Analytics-Absatz in `datenschutz.html` gilt projektweit; neue Angebots-Events nennen, wenn neue Datenkategorien entstehen.
 5. QA: Check läuft über `npm run check` (Invarianten + Links + Build); Preview-Channel pro PR; Browser-QA siehe unten.
 
+## Cloudflare Web Analytics (anonyme Besucherzählung)
+
+Antwort auf die Lücke „Ablehner sind unsichtbar" (nimmdaniel/Vitaltrainer-website#13): Cloudflare Web Analytics zählt **alle** Besucher — auch die ohne Einwilligung.
+
+- **Cookie-los, keine Wiedererkennung**: Cloudflare setzt keine Cookies und keine wiederkehrende Kennung; einzelne Besucher werden nicht wiedererkannt, es entstehen keine Profile. Deshalb keine Einwilligung nötig (Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse an der Reichweitenmessung).
+- **Liefert**: Unique Visitors, Page Views, Pfade, Länder, Referrer — aggregiert, ohne Personenebene, ohne Funnels.
+- **Technik**: `scripts/build.mjs` injiziert das offizielle Beacon-Snippet (`static.cloudflareinsights.com/beacon.min.js`) in jede `dist/**/*.html`, wenn `CF_WEB_ANALYTICS_TOKEN` gesetzt ist (CI: Repo-Secret `CF_WEB_ANALYTICS_TOKEN`, lokal: env). Ohne Token läuft der Build grün ohne Injektion — der Beacon ist niemals direkt in Quell-HTML eingebettet.
+- **Auswertung**: Cloudflare-Dashboard → Analytics & Logs → Web Analytics (Site „vitalos.at").
+- **Trennung**: Der Beacon ersetzt GA4/PostHog nicht — Funnels und Angebotsevents bleiben consent-gebunden in PostHog.
+
 ## QA-Checkliste (vor jeder Änderung an Analytics)
 
 - [ ] Ohne Einwilligung: keine Requests an posthog/gtag (DevTools Network)
@@ -49,8 +61,10 @@ GA4 behält seinen eigenen Kanon (`contact_form_start`, `generate_lead`, `cta_cl
 - [ ] GA4 Realtime zeigt die vtTrack-Events unverändert
 - [ ] Kein Doppel-Init (Loader nur via consent.js, nie direkt einbinden — Invariante)
 - [ ] Preview-Channel-Deploy grün, danach Production-Deploy grün
+- [ ] Mit CF_WEB_ANALYTICS_TOKEN: genau ein `beacon.min.js` pro Seite; ohne Token: kein Beacon, Build trotzdem grün
 
 ## Verwandte Issues
 
-- Epic: nimmdaniel/Vitaltrainer-website#3 (PostHog-Rollout, Serie #4–#8)
+- Epic: nimmdaniel/Vitaltrainer-website#3 (PostHog-Rollout, Serie #4–#8, abgeschlossen)
+- Anonyme Besucherzählung: nimmdaniel/Vitaltrainer-website#13
 - Koordination: nimmsel23/Vitaltrainer#32

@@ -37,7 +37,7 @@ const showBanner = () => {
   banner.setAttribute("role", "dialog");
   banner.setAttribute("aria-label", "Datenschutz-Einstellung");
   banner.innerHTML =
-    '<p>Diese Seite misst, wie sie genutzt wird (Firebase Analytics + PostHog, EU) – nur mit deinem Okay. ' +
+    '<p>Diese Seite zählt anonyme Aufrufe ohne Cookies (Cloudflare Web Analytics). Firebase Analytics + PostHog (EU) laufen nur mit deinem Okay. ' +
     '<a href="/datenschutz.html">Mehr dazu</a></p>' +
     '<div><button type="button" data-choice="denied">Ablehnen</button>' +
     '<button type="button" data-choice="granted">Zustimmen</button></div>';
