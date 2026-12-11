@@ -4,7 +4,7 @@ import { resolve, join } from "node:path";
 
 const src = resolve(import.meta.dirname, "..", "public");
 const read = (f) => readFile(join(src, f), "utf8");
-const corePages = (await readdir(src)).filter((f) => f.endsWith(".html") && f !== "vitalos.html");
+const corePages = (await readdir(src)).filter((f) => f.endsWith(".html"));
 const errors = [];
 
 for (const page of corePages) {
@@ -29,7 +29,7 @@ for (const f of ["consent.js", "firebase-analytics.js", "app.js", "assets/hero.p
 }
 
 // landingpage/ wurde mit der Astro-Umstrukturierung aufgelöst (One-Pager ist in index.html aufgegangen).
-for (const f of ["vitalos/index.html", "vitalos.html"]) {
+for (const f of ["vitalos/index.html"]) {
   await readFile(join(src, f)).catch(() => errors.push(`${f} fehlt (GPT-Import: npm run build bzw. sync)`));
 }
 

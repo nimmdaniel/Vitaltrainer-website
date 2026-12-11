@@ -36,6 +36,11 @@
   ],
   "redirects": [
     {
+      "source": "/vitalos.html",
+      "destination": "/vitalos",
+      "permanent": true
+    },
+    {
       "source": "/webflow/angebote/the-fire",
       "destination": "https://landingpage-vitaltrainer.webflow.io",
       "permanent": false

@@ -8,20 +8,18 @@ Dieses Repo ist die **Deploy-Quelle** der Vitaltrainer-Website. **Live-SOT bleib
 
 **Domain `daniel-nimmrichter.at` → Cloudflare (2026-12-01):** Zone + Pages-Custom-Domains (Apex + `www`) + CNAME → `daniel-nimmrichter.pages.dev` sind angelegt. Alter Firebase-Versuch hing an SSL-SAN-Mismatch (`CN=firebaseapp.com` trotz A→Firebase-IP). **Offen:** Nameserver beim Registrar (hostdomains) von `ns1–4.hostdomains.net` auf Cloudflare umstellen: `june.ns.cloudflare.com` + `rene.ns.cloudflare.com`. Danach Zone aktiv, Zertifikat/Verification selbst.
 
-ChatGPT committed Pakete ins Vault `Vitaltrainer/website/`; der Sync/Build importiert sie.
+Die Seiten liegen direkt in `public/` (früher per GPT-Sync aus dem Vault `Vitaltrainer/website/` importiert; `scripts/import-gpt-packages.mjs` und der `sync-from-gpt.yml`-Workflow wurden entfernt).
 
 ## Pakete (Vault → hier)
 
 | Vault (`nimmsel23/Vitaltrainer`) | Ziel in diesem Repo | Live-Pfad |
 |---|---|---|
 | `website/landingpage/dist` | `src/landingpage/` | `/landingpage/` |
-| `website/vitalos-public/dist` | `src/vitalos/` (+ `src/vitalos.html`) | `/vitalos/`, `/vitalos.html` |
+| `website/vitalos-public/dist` | `src/vitalos/` | `/vitalos/` (alte URL `/vitalos.html` läuft per 301-Redirect auf `/vitalos`) |
 | `website/dist` | Shared Assets **und** Trainer-Kern `index.html`, `impressum.html`, `datenschutz.html` | `/`, `/impressum.html`, `/datenschutz.html` |
 | `website/dist/vitalos.html` | wird **nicht** übernommen (kommt aus `vitalos-public`) | — |
 
-`href="/vitalos.html"` in der Trainer-`index.html` wird beim Sync auf `href="/vitalos/"` umgeschrieben. Fehlt im Vault-Datenschutz der Abschnitt „Übermittlung in die USA“, setzt `.github/scripts/apply-legal-floor.mjs` ihn wieder ein. Der Sync-Job bricht ab, wenn der Abschnitt danach fehlt.
-
-`npm run build` / `npm run import:gpt` zieht die Pakete automatisch, wenn sie als Nachbarn liegen (`../landingpage`, `../vitalos-public`) oder via `GPT_PACKAGES_ROOT`. CI: `sync-from-gpt.yml` täglich um 05:00 UTC oder von Hand (`workflow_dispatch`). Der PR `sync/gpt` wird von `automerge.yml` gemerged, sobald Check grün ist (`SYNC_TOKEN`, damit `deploy.yml` läuft).
+Die alte URL `/vitalos.html` läuft per 301-Redirect auf `/vitalos/` (siehe `firebase.hosting.json`). Fehlt im Vault-Datenschutz der Abschnitt „Übermittlung in die USA“, setzt `.github/scripts/apply-legal-floor.mjs` ihn wieder ein.
 
 ## Regeln
 

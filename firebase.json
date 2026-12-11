@@ -41,6 +41,11 @@
       "site": "daniel-vitaltrainer",
       "redirects": [
         {
+          "source": "/vitalos.html",
+          "destination": "/vitalos",
+          "type": 301
+        },
+        {
           "source": "/webflow/angebote/the-fire",
           "destination": "https://landingpage-vitaltrainer.webflow.io",
           "type": 302
