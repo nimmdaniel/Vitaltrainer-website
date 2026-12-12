@@ -7,7 +7,7 @@
 #   scripts/doctor.sh --dir DIR   nur ein vorhandenes Git-Verzeichnis reparieren (Test, kein Push/PR)
 set -uo pipefail
 
-repo="nimmsel23/daniel-vitaltrainer-firebase"
+repo="nimmsel23/vt-website"
 branch="sync/gpt"
 max_doctor_commits=3
 state_dir="${XDG_STATE_HOME:-$HOME/.local/state}/web-doctor"
