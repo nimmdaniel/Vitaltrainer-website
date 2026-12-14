@@ -94,3 +94,27 @@ body.page .nav{position:static;background:var(--navy)}
 @media (min-width: 801px) and (max-width: 1200px) { .nav { padding: 0 3vw; } .nav nav { gap: .65rem; font-size: .76rem; } }
 
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}.contact-alt{margin:1.6rem auto 0;color:#bcd0d7;font-size:.92rem}.contact-alt a{color:#fff;border-bottom:1px solid #ffffff55}.price-note{margin:-.4rem 0 .8rem!important;color:#118576!important;font-weight:700;font-size:.92rem}.price-cta{margin-top:1.5rem;padding:1.6rem 2rem;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}.price-cta p{margin:0;color:#c3d5da;max-width:560px}.price-cta b{color:#fff}.training-copy .button{margin-top:.5rem}@media(max-width:800px){.landing-price-grid{grid-template-columns:1fr}.price-cta{padding:1.4rem}}
+
+/* Gym-Check (/gym-check): QR-Landing, mobile zuerst */
+.gym-check .offers{padding:36px 6vw 56px}
+.gym-check .gym-points{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.gym-check .gym-points li{display:flex;align-items:center;gap:.85rem;padding:1rem 0;border-bottom:1px solid var(--line);font:700 1.12rem/1.35 'Manrope',sans-serif;letter-spacing:-.02em}
+.gym-check .gym-points li:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:#159d8d}
+.gym-check .gym-price{margin-top:1.5rem}
+.gym-check .gym-price .offer-price{margin:.15rem 0 0;font-size:clamp(2.4rem,8vw,3.2rem)}
+.gym-check .gym-upsell-label{margin-top:1.1rem}
+.gym-check .gym-upsell{margin:.3rem 0 0;color:#d5e4e8;font-size:1.02rem}
+.gym-check .gym-promise{margin:1.35rem 0 0;font:700 1.05rem 'Manrope',sans-serif}
+.gym-check .hero-actions{margin-top:1.5rem}
+.gym-check .hero-actions .button{width:100%;justify-content:space-between}
+.gym-check .detail-intro h1{font-size:clamp(2.35rem,9.5vw,5.2rem)}
+.gym-check .offers .hero-actions{margin-top:1.35rem}
+@media(max-width:800px){
+  .gym-check footer .footer-links{flex-wrap:wrap;justify-content:center;row-gap:.55rem}
+}
+@media(min-width:801px){
+  .gym-check .offers{padding:72px 7vw 96px}
+  .gym-check .gym-points{display:grid;grid-template-columns:1fr 1fr;column-gap:3rem}
+  .gym-check .hero-actions .button{width:auto}
+  .gym-check .detail-intro{padding-bottom:72px}
+}

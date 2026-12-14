@@ -115,6 +115,14 @@
     {
       "source": "/angebot/the-fire/:path*",
       "destination": "/produkte/the-fire"
+    },
+    {
+      "source": "/gym-check",
+      "destination": "/gym-check.html"
+    },
+    {
+      "source": "/gym-check/",
+      "destination": "/gym-check.html"
     }
   ]
 }

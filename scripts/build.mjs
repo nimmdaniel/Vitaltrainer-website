@@ -33,6 +33,7 @@ if (astro.status) process.exit(astro.status ?? 1);
 
 for (const required of [
   "index.html",
+  "gym-check.html",
   "vitalos/index.html",
   "styles.css",
   "app.js",
