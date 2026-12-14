@@ -119,10 +119,6 @@
     {
       "source": "/gym-check",
       "destination": "/gym-check.html"
-    },
-    {
-      "source": "/gym-check/",
-      "destination": "/gym-check.html"
     }
   ]
 }
