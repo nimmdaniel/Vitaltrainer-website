@@ -46,7 +46,7 @@
       "permanent": false
     },
     {
-      "source": "/app/**",
+      "source": "/app/:path*",
       "destination": "https://vitalos.web.app",
       "permanent": false
     },
@@ -56,7 +56,7 @@
       "permanent": false
     },
     {
-      "source": "/webflow/angebote/the-fire/**",
+      "source": "/webflow/angebote/the-fire/:path*",
       "destination": "https://landingpage-vitaltrainer.webflow.io",
       "permanent": false
     },
@@ -66,7 +66,7 @@
       "permanent": true
     },
     {
-      "source": "/fire/**",
+      "source": "/fire/:path*",
       "destination": "/the-fire",
       "permanent": true
     },
