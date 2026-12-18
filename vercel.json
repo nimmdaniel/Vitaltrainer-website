@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist-firebase",
+  "outputDirectory": "dist",
   "installCommand": "npm install",
   "framework": null,
   "cleanUrls": true,
@@ -46,7 +46,7 @@
       "permanent": false
     },
     {
-      "source": "/app/**",
+      "source": "/app/:path*",
       "destination": "https://vitalos.web.app",
       "permanent": false
     },
@@ -56,7 +56,7 @@
       "permanent": false
     },
     {
-      "source": "/webflow/angebote/the-fire/**",
+      "source": "/webflow/angebote/the-fire/:path*",
       "destination": "https://landingpage-vitaltrainer.webflow.io",
       "permanent": false
     },
@@ -66,7 +66,7 @@
       "permanent": true
     },
     {
-      "source": "/fire/**",
+      "source": "/fire/:path*",
       "destination": "/the-fire",
       "permanent": true
     },
@@ -115,6 +115,10 @@
     {
       "source": "/angebot/the-fire/:path*",
       "destination": "/produkte/the-fire"
+    },
+    {
+      "source": "/gym-check",
+      "destination": "/gym-check.html"
     }
   ]
 }

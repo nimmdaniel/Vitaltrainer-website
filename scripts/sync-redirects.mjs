@@ -61,9 +61,11 @@ if (await updateJson("firebase.hosting.json", 1, (j) => {
   j.redirects = redirects;
 })) changed.push("firebase.hosting.json");
 
-// vercel.json: type -> permanent
+// vercel.json: type -> permanent. Firebase-Glob "/**" ist dort kein gültiges source-Pattern
+// (path-to-regexp: "**" = "Nothing to repeat"); Vercel erwartet ":path*".
+const toVercelSource = (source) => source.replace(/\/\*\*$/, "/:path*");
 if (await updateJson("vercel.json", 2, (j) => {
-  j.redirects = redirects.map((r) => ({ source: r.source, destination: r.destination, permanent: r.type === 301 }));
+  j.redirects = redirects.map((r) => ({ source: toVercelSource(r.source), destination: r.destination, permanent: r.type === 301 }));
 })) changed.push("vercel.json");
 
 if (checkOnly) {

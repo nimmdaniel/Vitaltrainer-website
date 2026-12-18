@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071c30">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Gym-Check mit Daniel Nimmrichter, Vitaltrainer: Trainierst du eigentlich richtig? Gemeinsam schauen wir uns dein Training an. Kostenlos, einmalig und unverbindlich.">
+  <title>Gym-Check | Daniel Nimmrichter, Vitaltrainer</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23061a2d'/%3E%3Cpath d='M14 39c8-13 17-19 36-16-8 2-14 7-18 15-5-3-11-3-18 1Z' fill='%2345f0d0'/%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="detail-page gym-check">
+<header class="nav">
+    <a class="brand" href="/" aria-label="Zur Startseite"><span class="brand-mark">D</span><span>Daniel <b>Vitaltraining</b></span></a>
+    <nav aria-label="Hauptnavigation">
+      <a href="/#angebot">Angebot</a>
+      <a href="/dienstleistungsangebot.html">Preise & Ablauf</a>
+      <a href="/ansatz.html">Mein Ansatz</a>
+      <a href="/ueber-mich.html">Über mich</a>
+      <a href="/vitalos/">VitalOS</a>
+      <a class="nav-cta" href="#buchen">Gym-Check</a>
+    </nav>
+    <button class="menu" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
+  </header>
+<main id="top">
+<section class="detail-intro">
+      <p class="eyebrow">GYM-CHECK</p>
+      <h1>Trainierst du<br><em>eigentlich richtig?</em></h1>
+      <p class="lead">Gemeinsam schauen wir uns dein Training an und holen mehr aus deinen Einheiten heraus.</p>
+      <div class="gym-price" id="buchen">
+        <p class="offer-price">Kostenlos</p>
+        <p class="offer-start-label gym-upsell-label">Reguläres Coaching</p>
+        <p class="gym-upsell">Coaching One2One, 40 Minuten, 80 €.</p>
+      </div>
+      <div class="hero-actions">
+        <!-- TODO: dedicated Gym-Check Calendly event once Daniel decides. -->
+        <a class="button primary js-gym-check-book" href="https://calendly.com/nimmdaniel/advent-digitales-erstgesprach">Jetzt Gym-Check buchen <span>↗</span></a>
+      </div>
+    </section>
+
+<section class="offers">
+      <ul class="gym-points">
+        <li>Übungsausführung verbessern</li>
+        <li>Trainingsplan optimieren</li>
+        <li>Trainingsfehler erkennen</li>
+        <li>Individuelle Übungen kennenlernen</li>
+      </ul>
+      <p class="gym-promise">Einmalig. Unverbindlich. Persönlich.</p>
+      <div class="hero-actions">
+        <a class="button primary js-gym-check-book" href="https://calendly.com/nimmdaniel/advent-digitales-erstgesprach">Jetzt Gym-Check buchen <span>↗</span></a>
+      </div>
+    </section>
+</main>
+<footer><a class="brand" href="/"><span class="brand-mark">D</span><span>Daniel <b>Vitaltraining</b></span></a><p>Fitness · Ernährung · Entspannung · Prävention</p><div class="footer-links"><a href="https://daniel-nimmrichter.at/">daniel-nimmrichter.at</a><a href="mailto:nimmdaniel@gmail.com">nimmdaniel@gmail.com</a><nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav></div></footer>
+  <script>
+    (function () {
+      var incoming = new URLSearchParams(location.search);
+      var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+      var forward = new URLSearchParams();
+      keys.forEach(function (key) {
+        var value = incoming.get(key);
+        if (value) forward.set(key, value);
+      });
+      if (!forward.toString()) return;
+      document.querySelectorAll("a.js-gym-check-book").forEach(function (link) {
+        var url = new URL(link.href);
+        forward.forEach(function (value, key) { url.searchParams.set(key, value); });
+        link.href = url.toString();
+      });
+    })();
+  </script>
+  <script type="module" src="/app.js"></script>
+  <script type="module" src="/consent.js"></script>
+</body>
+</html>

@@ -120,6 +120,14 @@
         {
           "source": "/angebot/the-fire/**",
           "destination": "/produkte/the-fire/index.html"
+        },
+        {
+          "source": "/gym-check",
+          "destination": "/gym-check.html"
+        },
+        {
+          "source": "/gym-check/",
+          "destination": "/gym-check.html"
         }
       ]
     },
