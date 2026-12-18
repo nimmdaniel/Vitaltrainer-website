@@ -34,3 +34,12 @@
 - source: /angebote/advent
   destination: https://vitalos-advent.pages.dev
   type: 302
+- source: /angebot
+  destination: /vitalos/angebote
+  type: 301
+- source: /angebote
+  destination: /vitalos/angebote
+  type: 301
+- source: /vitalos/angebot
+  destination: /vitalos/angebote
+  type: 301

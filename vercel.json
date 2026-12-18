@@ -89,6 +89,21 @@
       "source": "/angebote/advent",
       "destination": "https://vitalos-advent.pages.dev",
       "permanent": false
+    },
+    {
+      "source": "/angebot",
+      "destination": "/vitalos/angebote",
+      "permanent": true
+    },
+    {
+      "source": "/angebote",
+      "destination": "/vitalos/angebote",
+      "permanent": true
+    },
+    {
+      "source": "/vitalos/angebot",
+      "destination": "/vitalos/angebote",
+      "permanent": true
     }
   ],
   "rewrites": [
