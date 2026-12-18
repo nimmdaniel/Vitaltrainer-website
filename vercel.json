@@ -92,17 +92,7 @@
     },
     {
       "source": "/angebot",
-      "destination": "/vitalos/angebote",
-      "permanent": true
-    },
-    {
-      "source": "/angebote",
-      "destination": "/vitalos/angebote",
-      "permanent": true
-    },
-    {
-      "source": "/vitalos/angebot",
-      "destination": "/vitalos/angebote",
+      "destination": "/angebote",
       "permanent": true
     }
   ],
@@ -130,6 +120,10 @@
     {
       "source": "/angebot/the-fire/:path*",
       "destination": "/produkte/the-fire"
+    },
+    {
+      "source": "/vitalos/angebote",
+      "destination": "/angebote"
     }
   ]
 }
