@@ -38,6 +38,7 @@ for (const required of [
   "styles.css",
   "app.js",
   "assets/hero.png",
+  "assets/fonts/inter-latin.woff2",
 ]) {
   await stat(resolve(output, required));
 }
