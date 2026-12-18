@@ -1,0 +1,42 @@
+---
+import Headerh0 from "../components/Header-h0.astro";
+import Headerh1 from "../components/Header-h1.astro";
+import Headerh2 from "../components/Header-h2.astro";
+import Footerf0 from "../components/Footer-f0.astro";
+import Footerf1 from "../components/Footer-f1.astro";
+const {
+  title,
+  description = "",
+  robots = "",
+  themeColor = "#071c30",
+  bodyClass = "",
+  header = "h0",
+  footer = "f0",
+} = Astro.props;
+const headers = { h0: Headerh0, h1: Headerh1, h2: Headerh2 };
+const footers = { f0: Footerf0, f1: Footerf1 };
+const Header = headers[header];
+const Footer = footers[footer];
+---
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content={themeColor}>
+  {description && <meta name="description" content={description}>}
+  {robots && <meta name="robots" content={robots}>}
+  <title>{title}</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23061a2d'/%3E%3Cpath d='M14 39c8-13 17-19 36-16-8 2-14 7-18 15-5-3-11-3-18 1Z' fill='%2345f0d0'/%3E%3C/svg%3E">
+  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <slot name="head" />
+</head>
+<body class={bodyClass || undefined}>
+  <Header />
+  <slot />
+  <Footer />
+  <slot name="scripts" />
+</body>
+</html>

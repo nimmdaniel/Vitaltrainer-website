@@ -1,29 +1,7 @@
-<!doctype html>
-<html lang="de">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#071c30">
-  <meta name="description" content="Daniel Nimmrichter, präventiver Vitaltrainer in Wien. Persönliches Training und Erfahrung mit Kinder- und Jugendgruppen am Millstätter See.">
-  <title>Über mich | Daniel Vitaltraining</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23061a2d'/%3E%3Cpath d='M14 39c8-13 17-19 36-16-8 2-14 7-18 15-5-3-11-3-18 1Z' fill='%2345f0d0'/%3E%3C/svg%3E">
-  <link rel="preload" href="/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
-</head>
-<body class="detail-page">
-<header class="nav">
-    <a class="brand" href="/" aria-label="Zur Startseite"><span class="brand-mark">D</span><span>Daniel <b>Vitaltraining</b></span></a>
-    <nav aria-label="Hauptnavigation">
-      <a href="/#angebot">Angebot</a>
-      <a href="/dienstleistungsangebot.html">Preise & Ablauf</a>
-      <a href="/ansatz.html">Mein Ansatz</a>
-      <a href="/ueber-mich.html">Über mich</a>
-      <a href="/vitalos/">VitalOS</a>
-      <a class="nav-cta" href="/#kontakt" data-cta="nav">Kontakt</a>
-    </nav>
-    <button class="menu" aria-label="Menü öffnen" aria-expanded="false"><span></span><span></span></button>
-  </header>
+---
+import Site from "../layouts/Site.astro";
+---
+<Site title="Über mich | Daniel Vitaltraining" description="Daniel Nimmrichter, präventiver Vitaltrainer in Wien. Persönliches Training und Erfahrung mit Kinder- und Jugendgruppen am Millstätter See." themeColor="#071c30" bodyClass="detail-page" header="h0" footer="f0">
 <main id="top">
 <section class="detail-intro"><a class="detail-back" href="/">← Zur Startseite</a><p class="eyebrow">Über mich</p><h1>Vitaltraining mit Weitblick.<br><em>Beweger aus Überzeugung.</em></h1><p class="lead">Ich bin Daniel. In meinem Vitaltraining verbinde ich Bewegung, Ernährung, Entspannung und Prävention.</p></section><section class="about" id="ueber">
       <div class="section-label">Daniel Nimmrichter</div>
@@ -53,8 +31,8 @@
       <p class="contact-alt">Lieber direkt? <a href="tel:+4367761506077">0677 / 615 060 77</a> · <a href="mailto:nimmdaniel@gmail.com?subject=Anfrage%20Vitaltraining">nimmdaniel@gmail.com</a></p>
     </section>
 </main>
-<footer><a class="brand" href="/"><span class="brand-mark">D</span><span>Daniel <b>Vitaltraining</b></span></a><p>Fitness · Ernährung · Entspannung · Prävention</p><div class="footer-links"><a href="https://daniel-nimmrichter.at/">daniel-nimmrichter.at</a><a href="mailto:nimmdaniel@gmail.com">nimmdaniel@gmail.com</a><nav class="legal-links" aria-label="Rechtliches"><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav></div></footer>
-  <script type="module" src="/app.js"></script>
-  <script type="module" src="/consent.js"></script>
-</body>
-</html>
+  <Fragment slot="scripts">
+  <script is:inline type="module" src="/app.js"></script>
+    <script is:inline type="module" src="/consent.js"></script>
+  </Fragment>
+</Site>
