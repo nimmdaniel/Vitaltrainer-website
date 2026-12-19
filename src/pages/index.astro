@@ -79,14 +79,14 @@ import Site from "../layouts/Site.astro";
 <section class="cta" id="kontakt">
       <p class="eyebrow">Kontakt</p>
       <h2>Lernen wir<br><em>uns kennen.</em></h2>
-      <p>Schreib mir, womit du starten willst, wo du trainieren möchtest und wann du Zeit hast. Nach dem Absenden bestätigst du deine Anfrage mit einer vorbereiteten Nachricht per WhatsApp oder SMS. Erst dann erreicht sie mich, und ich melde mich persönlich bei dir.</p>
+      <p>Schreib mir, womit du starten willst, wo du trainieren möchtest und wann du Zeit hast. Bestätige zuerst deine E-Mail-Adresse. Danach kannst du deine Anfrage per WhatsApp oder SMS senden.</p>
 
 
       <form id="contact-form" class="contact-form" action="https://script.google.com/macros/s/AKfycbxQeetIZ3UjZxh6uBBsFR9e53VtXGbhkPXOy0wbmSj-Y5ham3T1Tq5BhU8_BMP-6b3Irg/exec" method="POST">
         <p class="contact-form-note">Training anfragen</p>
         <div class="contact-form-row">
           <input type="text" name="name" maxlength="100" placeholder="Dein Name" required autocomplete="name">
-          <input type="email" name="email" placeholder="E-Mail (optional)" autocomplete="email">
+          <input type="email" name="email" placeholder="E-Mail" required autocomplete="email">
         </div>
         <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="src">
