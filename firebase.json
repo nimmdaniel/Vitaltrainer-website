@@ -94,6 +94,11 @@
           "source": "/angebote/advent",
           "destination": "https://vitalos-advent.pages.dev",
           "type": 302
+        },
+        {
+          "source": "/angebot",
+          "destination": "/angebote",
+          "type": 301
         }
       ],
       "rewrites": [
@@ -120,6 +125,10 @@
         {
           "source": "/angebot/the-fire/**",
           "destination": "/produkte/the-fire/index.html"
+        },
+        {
+          "source": "/vitalos/angebote",
+          "destination": "/angebote/index.html"
         }
       ]
     },

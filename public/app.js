@@ -29,7 +29,6 @@ document.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
   const href = link.getAttribute("href") || "";
-  if (href.startsWith("tel:")) track("contact_click", { method: "phone" });
   else if (href.startsWith("mailto:")) track("contact_click", { method: "email" });
   if (link.dataset.cta) {
     track("cta_click", { cta: link.dataset.cta });

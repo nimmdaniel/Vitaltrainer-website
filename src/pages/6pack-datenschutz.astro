@@ -8,7 +8,7 @@
   <meta name="description" content="Datenschutzerklärung der 6Pack App – Firebase Auth, Firestore, Cloud Storage.">
   <title>Datenschutz | 6Pack App</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='42' font-size='28' text-anchor='middle' fill='%235eead4' font-family='Arial' font-weight='bold'%3E6P%3C/text%3E%3C/svg%3E">
-  <style>
+  <style is:inline>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     :root{--bg:#0a0a0a;--panel:#141414;--line:#2a2a2a;--ink:#f5f5f5;--muted:#a3a3a3;--accent:#5eead4}
     body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;line-height:1.7;min-height:100vh}
@@ -50,8 +50,8 @@
     <p>Die 6Pack App nutzt <strong>Firebase (Google Ireland Ltd.)</strong> für Login, Datensynchronisation und Fotospeicher. Konkret:</p>
     <ul>
       <li><strong>Firebase Authentication:</strong> E-Mail-Adresse und Passwort (verschlüsselt) bei Registrierung/Login, alternativ Google-Konto. Die Anmeldung ist optional – die App funktioniert auch ohne Login lokal.</li>
-      <li><strong>Cloud Firestore:</strong> Workout-Verläufe, Trainingsfortschritt, Favoriten und Einstellungen, sofern du eingeloggt bist. Pfad: <code>sixpackUsers/{uid}/…</code> – nur du hast Zugriff auf deine Daten.</li>
-      <li><strong>Cloud Storage:</strong> Selfie-Fotos, die du in der App aufnimmst. Pfad: <code>sixpackSelfies/{uid}/…</code> – ebenfalls nur für dich zugänglich.</li>
+      <li><strong>Cloud Firestore:</strong> Workout-Verläufe, Trainingsfortschritt, Favoriten und Einstellungen, sofern du eingeloggt bist. Pfad: <code>sixpackUsers/&#123;uid&#125;/…</code> – nur du hast Zugriff auf deine Daten.</li>
+      <li><strong>Cloud Storage:</strong> Selfie-Fotos, die du in der App aufnimmst. Pfad: <code>sixpackSelfies/&#123;uid&#125;/…</code> – ebenfalls nur für dich zugänglich.</li>
       <li><strong>Lokale Daten:</strong> Ohne Login speichert die App alles lokal auf deinem Gerät (LocalStorage/IndexedDB). Diese Daten verlassen dein Gerät nicht.</li>
     </ul>
 
@@ -78,7 +78,7 @@
     6Pack App · Vitaltraining mit Daniel · <a href="/datenschutz.html">Website-Datenschutz</a> · <a href="/impressum.html">Impressum</a>
   </footer>
 </div>
-<script type="module" src="/app.js"></script>
-<script type="module" src="/consent.js"></script>
+<script is:inline type="module" src="/app.js"></script>
+<script is:inline type="module" src="/consent.js"></script>
 </body>
 </html>

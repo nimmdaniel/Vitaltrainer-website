@@ -1,4 +1,4 @@
-// Build: astro build (public/ + src/pages -> dist/), danach Aliases + _redirects/_headers
+// Build: astro build (src/pages + public/ -> dist/), danach Aliases + _redirects/_headers
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { spawnSync } from "node:child_process";
 import { resolve } from "node:path";

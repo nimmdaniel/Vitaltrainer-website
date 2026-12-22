@@ -2,7 +2,7 @@
 import { readdir, readFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 
-const src = resolve(import.meta.dirname, "..", "public");
+const src = resolve(import.meta.dirname, "..", "dist");
 const read = (f) => readFile(join(src, f), "utf8");
 const corePages = (await readdir(src)).filter((f) => f.endsWith(".html"));
 const errors = [];

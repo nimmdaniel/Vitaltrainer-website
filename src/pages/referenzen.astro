@@ -1,0 +1,40 @@
+---
+import Site from "../layouts/Site.astro";
+---
+<Site title="Praxis & Referenzen | Daniel Vitaltraining" description="Einblicke in Daniels Praxis als Vitaltrainer und Sporttrainer." themeColor="#102622" bodyClass="detail-page" header="h0" footer="f0">
+<main id="top">
+<section class="detail-intro"><a class="detail-back" href="/">← Zur Startseite</a><p class="eyebrow">Praxis & Referenzen</p><h1>Einblicke in<br><em>meine Arbeit.</em></h1><p class="lead">Hier findest du Beispiele aus meiner bisherigen Arbeit im Sport.</p></section>
+<section class="about reference-section" aria-label="Praxisbeispiele">
+<!-- references:start -->
+<article class="reference-entry">
+  <h2>Schulsport</h2>
+  <p>Bei Sportwochen arbeite ich als Schulsporttrainer für Ball- und Trendsportarten.</p>
+</article>
+<!-- references:end -->
+</section>
+<section class="cta" id="kontakt">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Lernen wir<br><em>uns kennen.</em></h2>
+      <p>Schreib mir, womit du starten willst, wo du trainieren möchtest und wann du Zeit hast. Bestätige deine E-Mail-Adresse über den Link in deinem Postfach. Danach kannst du mir deine Anfrage per WhatsApp oder SMS senden.</p>
+
+
+      <form id="contact-form" class="contact-form" action="https://script.google.com/macros/s/AKfycbxQeetIZ3UjZxh6uBBsFR9e53VtXGbhkPXOy0wbmSj-Y5ham3T1Tq5BhU8_BMP-6b3Irg/exec" method="POST">
+        <p class="contact-form-note">Training anfragen</p>
+        <div class="contact-form-row">
+          <input type="text" name="name" maxlength="100" placeholder="Dein Name" required autocomplete="name">
+          <input type="email" name="email" placeholder="Deine E-Mail" required autocomplete="email">
+        </div>
+        <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <textarea name="message" maxlength="1500" placeholder="Dein Ziel (z. B. mehr Kraft, wieder fit nach einer Pause), Wunschort und wann es dir passt" required rows="4"></textarea>
+        <label><input style="width:auto" type="checkbox" name="newsletter" value="yes"> Ich möchte Daniels Newsletter mit Tipps und Angeboten zum Vitaltraining per E-Mail erhalten.</label>
+        <small>Freiwillig. Abmeldung jederzeit per E-Mail. <a href="/datenschutz.html">Datenschutz</a></small>
+        <button type="submit" class="button primary">Anfrage senden <span>↗</span></button>
+      </form>
+      <p class="contact-alt">Lieber direkt? <a href="mailto:nimmdaniel@gmail.com?subject=Anfrage%20Vitaltraining">nimmdaniel@gmail.com</a></p>
+    </section>
+</main>
+  <Fragment slot="scripts">
+  <script is:inline type="module" src="/app.js"></script>
+    <script is:inline type="module" src="/consent.js"></script>
+  </Fragment>
+</Site>

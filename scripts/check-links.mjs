@@ -2,7 +2,7 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import { resolve, join, relative, dirname } from "node:path";
 
-const src = resolve(import.meta.dirname, "..", "public");
+const src = resolve(import.meta.dirname, "..", "dist");
 
 async function walkHtml(dir) {
   const out = [];
