@@ -7,3 +7,6 @@
 [submodule "_sites/trainingsstart"]
 	path = _sites/trainingsstart
 	url = https://github.com/nimmdaniel/trainingsstart.git
+[submodule "produkte/neustart12"]
+	path = produkte/neustart12
+	url = https://github.com/nimmdaniel/neustart12.git

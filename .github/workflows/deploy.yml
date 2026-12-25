@@ -40,6 +40,22 @@ jobs:
           } >> ~/.ssh/config
           git config submodule."produkte/the-fire".url git@github.com-the-fire:nimmdaniel/the-fire-4x4-transformation.git
           git submodule update --init -- produkte/the-fire
+      - name: Init neustart12 submodule (read-only deploy key)
+        env:
+          NEUSTART12_KEY: ${{ secrets.NEUSTART12_SUBMODULE_KEY }}
+        run: |
+          printf '%s\n' "$NEUSTART12_KEY" > ~/.ssh/neustart12_key
+          chmod 600 ~/.ssh/neustart12_key
+          {
+            echo "Host github.com-neustart12"
+            echo "  HostName github.com"
+            echo "  User git"
+            echo "  IdentityFile ~/.ssh/neustart12_key"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking accept-new"
+          } >> ~/.ssh/config
+          git config submodule."produkte/neustart12".url git@github.com-neustart12:nimmdaniel/neustart12.git
+          git submodule update --init -- produkte/neustart12
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
