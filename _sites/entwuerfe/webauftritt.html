@@ -1,0 +1,331 @@
+<title>Daniel · Vitaltraining Wien</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: eine ruhige Spalte, der rote Faden (Alltag → Erholung) als waagrechte Standlinie, die durch die ganze Seite trägt. */
+:root {
+  --ground: #edf0ea;      /* Stein, leicht grün */
+  --paper: #f8faf6;
+  --ink: #15211c;
+  --ink-2: #4a5a52;
+  --moss: #2c6a4c;        /* Akzent */
+  --moss-soft: #d5e5da;
+  --line: #ccd6ce;
+  --ochre: #9a6a16;       /* nur Preise und Hinweise */
+  --draft: #fff4d6;
+  --draft-ink: #6b4a00;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --ground: #0f1714; --paper: #15201b; --ink: #e5eee8; --ink-2: #a7b7ae; --moss: #7fc3a0; --moss-soft: #1f3a2d;
+  --line: #2a3a33; --ochre: #e0b25a; --draft: #2e2610; --draft-ink: #f0d58c; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --ground: #0f1714; --paper: #15201b; --ink: #e5eee8; --ink-2: #a7b7ae; --moss: #7fc3a0; --moss-soft: #1f3a2d;
+  --line: #2a3a33; --ochre: #e0b25a; --draft: #2e2610; --draft-ink: #f0d58c; color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--ground); color: var(--ink); font: 18px/1.6 var(--f-body); margin: 0 }
+.wrap { max-width: 68rem; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em }
+h2 { font-size: clamp(28px, 4vw, 40px); font-weight: 700; line-height: 1.1 }
+h3 { font-size: 21px; font-weight: 700 }
+p { margin: 0; max-width: 62ch }
+a { color: var(--moss) }
+:focus-visible { outline: 3px solid var(--moss); outline-offset: 3px; border-radius: 4px }
+.label { font: 500 12px/1 var(--f-data); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2) }
+
+.draft { background: var(--draft); color: var(--draft-ink); font-size: 14px; line-height: 1.45 }
+.draft .wrap { padding-block: 10px; display: flex; gap: 8px 18px; flex-wrap: wrap; align-items: baseline }
+.draft strong { font-family: var(--f-data); font-size: 12px; letter-spacing: .06em; text-transform: uppercase }
+
+header.top .wrap { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px; flex-wrap: wrap }
+.brand { font: 800 20px/1 var(--f-display); text-decoration: none; color: var(--ink) }
+.brand span { color: var(--moss) }
+nav.main { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 15px }
+nav.main a { color: var(--ink-2); text-decoration: none }
+nav.main a:hover { color: var(--ink) }
+
+.hero .wrap { padding-block: 40px 56px; display: grid; gap: 28px }
+.hero h1 { font-size: clamp(42px, 8.4vw, 96px); font-weight: 800; line-height: .98; letter-spacing: -0.03em; max-width: 13ch }
+.hero h1 em { font-style: normal; color: var(--moss) }
+.hero .lead { font-size: clamp(19px, 2.2vw, 23px); color: var(--ink-2); max-width: 46ch }
+.cta-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: center }
+.btn { display: inline-flex; align-items: center; gap: 8px; font: 700 17px/1 var(--f-body); padding: 15px 22px; border-radius: 999px; border: 2px solid var(--moss); background: var(--moss); color: var(--paper); text-decoration: none; cursor: pointer }
+.btn.ghost { background: transparent; color: var(--moss) }
+.btn:hover { filter: brightness(1.06) }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; font: 500 14px/1.4 var(--f-data); color: var(--ink-2) }
+.facts b { color: var(--ink); font-weight: 500 }
+
+/* Standlinie: der rote Faden */
+.thread { background: var(--paper); border-block: 1px solid var(--line) }
+.thread .wrap { padding-block: 48px; display: grid; gap: 26px }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative }
+.steps::before { content: ""; position: absolute; left: 0; right: 0; top: 23px; height: 3px; background: var(--line); border-radius: 3px }
+.steps li { position: relative; display: grid; justify-items: start; gap: 10px; padding-right: 10px }
+.steps button { all: unset; cursor: pointer; display: grid; gap: 10px; justify-items: start }
+.steps .dot { width: 48px; height: 48px; border-radius: 50%; background: var(--paper); border: 3px solid var(--line); display: grid; place-items: center; font: 500 14px/1 var(--f-data); color: var(--ink-2); position: relative; z-index: 1; transition: border-color .2s, background .2s }
+.steps .name { font: 700 18px/1.2 var(--f-display) }
+.steps button[aria-pressed="true"] .dot { background: var(--moss); border-color: var(--moss); color: var(--paper) }
+.steps button:hover .dot { border-color: var(--moss) }
+.step-detail { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 40px; align-items: start }
+.step-detail .take { background: var(--moss-soft); border-radius: 14px; padding: 18px 20px; display: grid; gap: 6px }
+.step-detail .take p { font-size: 17px }
+
+section.block .wrap { padding-block: 64px; display: grid; gap: 28px }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 56px; align-items: start }
+.who ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 14px }
+.who li { padding-left: 26px; position: relative }
+.who li::before { content: ""; position: absolute; left: 0; top: .62em; width: 12px; height: 3px; background: var(--moss); border-radius: 2px }
+
+/* Woche */
+.week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px }
+.day { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 12px 10px; display: grid; gap: 8px; min-height: 132px; align-content: start }
+.day .d { font: 500 12px/1 var(--f-data); color: var(--ink-2); letter-spacing: .06em }
+.day.unit { background: var(--moss); border-color: var(--moss); color: var(--paper) }
+.day.unit .d { color: var(--paper); opacity: .8 }
+.day p { font-size: 14px; line-height: 1.35 }
+.day .min { font: 500 13px/1 var(--f-data) }
+
+/* Angebote */
+.offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 16px }
+.offer { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: grid; gap: 12px; align-content: start }
+.offer.main { border: 2px solid var(--moss) }
+.offer .price { font: 800 34px/1 var(--f-display); color: var(--ink) }
+.offer .price small { font: 400 15px/1 var(--f-body); color: var(--ink-2) }
+.offer .tag { justify-self: start; font: 500 11px/1 var(--f-data); letter-spacing: .08em; text-transform: uppercase; padding: 6px 9px; border-radius: 6px; background: var(--moss-soft); color: var(--moss) }
+.offer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 16px; color: var(--ink-2) }
+.note { font-size: 14px; color: var(--ochre) }
+
+.where { background: var(--paper); border-block: 1px solid var(--line) }
+.places { display: flex; flex-wrap: wrap; gap: 8px }
+.places span { font: 500 14px/1 var(--f-data); padding: 9px 12px; border-radius: 999px; border: 1px solid var(--line) }
+.weather { display: grid; gap: 8px; font-size: 16px }
+.weather div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 12px }
+.weather b { font-family: var(--f-data); font-weight: 500; font-size: 14px; color: var(--ink-2) }
+
+.about .ph { aspect-ratio: 4 / 5; max-width: 100%; width: min(100%, 22rem); justify-self: center; border-radius: 18px; background: repeating-linear-gradient(135deg, var(--moss-soft) 0 14px, var(--paper) 14px 28px); display: grid; place-items: center; color: var(--ink-2); font: 500 13px/1.4 var(--f-data); text-align: center; padding: 20px; border: 1px dashed var(--line) }
+.fill { background: var(--draft); color: var(--draft-ink); padding: 0 4px; border-radius: 4px; font-family: var(--f-data); font-size: .85em }
+
+.contact .wrap { padding-block: 64px 48px; display: grid; gap: 24px }
+form.c { display: grid; gap: 14px; max-width: 34rem }
+form.c label { display: grid; gap: 6px; font-size: 15px; color: var(--ink-2) }
+form.c input, form.c select, form.c textarea { font: 17px/1.4 var(--f-body); padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper); color: var(--ink) }
+form.c .ok { font-size: 15px; color: var(--moss) }
+footer .wrap { padding-block: 28px 40px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; color: var(--ink-2) }
+
+@media (max-width: 760px) {
+  .steps { grid-template-columns: minmax(0, 1fr); gap: 4px }
+  .steps::before { left: 22px; right: auto; top: 0; bottom: 0; width: 3px; height: auto }
+  .steps button { grid-template-columns: 48px minmax(0, 1fr); align-items: center; gap: 14px }
+  .steps li { padding: 4px 0 }
+  .step-detail, .two { grid-template-columns: minmax(0, 1fr) }
+  .week { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .day { min-height: 0 }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important } }
+</style>
+
+<div class="draft" role="note"><div class="wrap">
+  <strong>Entwurf</strong>
+  <span>Vorschlag von Claude für daniel-vitaltrainer.web.app. Preise sind entschieden, aber nicht zur Veröffentlichung freigegeben. Gelbe Felder musst du füllen. Nichts davon ist online.</span>
+</div></div>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="#start">Daniel<span>.</span> Vitaltraining</a>
+  <nav class="main" aria-label="Seite">
+    <a href="#ablauf">So arbeite ich</a><a href="#angebot">Angebot</a><a href="#wo">Wo</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a>
+  </nav>
+</div></header>
+
+<main id="start">
+<section class="hero"><div class="wrap">
+  <p class="label">Präventives Training · Wien 3., Landstraße</p>
+  <h1>Ein Stand, der im <em>Alltag</em> hält.</h1>
+  <p class="lead">Für Menschen ab 40, die für alle anderen funktionieren und dabei den eigenen Körper aus den Augen verloren haben. Kein Studio, kein Motivationsrausch. Eine Einheit pro Woche und eine Gewohnheit, die bis zur nächsten trägt.</p>
+  <div class="cta-row">
+    <a class="btn" href="#kontakt">Standortgespräch anfragen</a>
+    <a class="btn ghost" href="#ablauf">So läuft eine Einheit</a>
+  </div>
+  <div class="facts" aria-label="Kurz">
+    <span><b>60 Min.</b> pro Einheit</span><span><b>1×</b> pro Woche</span><span><b>3. Bezirk</b>, draußen oder bei dir</span><span><b>Einstieg</b> ab 420 €</span>
+  </div>
+</div></section>
+
+<section class="thread" id="ablauf" aria-labelledby="h-ablauf"><div class="wrap">
+  <div style="display:grid;gap:10px">
+    <p class="label">Der rote Faden jeder Einheit</p>
+    <h2 id="h-ablauf">Immer dieselbe Reihenfolge. Immer dein Tag als Ausgangspunkt.</h2>
+  </div>
+  <ol class="steps" id="steps"></ol>
+  <div class="step-detail" aria-live="polite">
+    <div style="display:grid;gap:10px"><h3 id="sd-title"></h3><p id="sd-text"></p></div>
+    <div class="take"><span class="label">Mitnehmen bis nächste Woche</span><p id="sd-take"></p></div>
+  </div>
+</div></section>
+
+<section class="block who" aria-labelledby="h-wer"><div class="wrap">
+  <div class="two">
+    <div style="display:grid;gap:14px">
+      <p class="label">Für wen</p>
+      <h2 id="h-wer">Du trägst viel. Dein Körper trägt mit.</h2>
+      <p>Du hältst Termine, bist für Familie und Arbeit da und weißt eigentlich, dass du etwas für dich tun solltest. Apps, Videos und Vorsätze haben es bisher nicht über den Mittwoch geschafft.</p>
+    </div>
+    <ul>
+      <li>Du bist 40 oder älter und willst lange beweglich und belastbar bleiben.</li>
+      <li>Rücken, Nacken oder Schlaf melden sich öfter, als dir lieb ist.</li>
+      <li>Du willst niemanden, der dich anschreit, sondern jemanden, der mitdenkt.</li>
+      <li>Du hast wenig Zeit und brauchst etwas, das in einen normalen Tag passt.</li>
+    </ul>
+  </div>
+  <p class="note">Ich arbeite präventiv. Bei Beschwerden, Verletzungen oder Erkrankungen kläre ich vorher mit dir, ob eine ärztliche Abklärung nötig ist.</p>
+</div></section>
+
+<section class="block" aria-labelledby="h-woche"><div class="wrap">
+  <div style="display:grid;gap:10px">
+    <p class="label">Eine Woche, realistisch</p>
+    <h2 id="h-woche">Eine Stunde mit mir. Ein paar Minuten allein.</h2>
+  </div>
+  <div class="week" id="week"></div>
+</div></section>
+
+<section class="block" id="angebot" aria-labelledby="h-angebot"><div class="wrap">
+  <div style="display:grid;gap:10px">
+    <p class="label">Angebot</p>
+    <h2 id="h-angebot">Klein anfangen, dann dranbleiben.</h2>
+  </div>
+  <div class="offers">
+    <article class="offer main">
+      <span class="tag">Einstieg</span>
+      <h3>Pilotpaket</h3>
+      <div class="price">420 € <small>einmalig</small></div>
+      <p>Standortgespräch, erste Einheiten und ein Plan, der zu deiner Woche passt.</p>
+      <ul><li>Umfang: <span class="fill">Einheiten festlegen</span></li><li>Danach entscheidest du in Ruhe</li></ul>
+    </article>
+    <article class="offer">
+      <span class="tag">Dranbleiben</span>
+      <h3>Personal Training, Paket</h3>
+      <div class="price">900 € <small>Paket</small></div>
+      <p>Live vor Ort, wöchentlich, mit festem roten Faden.</p>
+      <ul><li>Umfang: <span class="fill">Anzahl Einheiten festlegen</span></li><li>Termine nach Vereinbarung</li></ul>
+    </article>
+    <article class="offer">
+      <span class="tag">Einzeln</span>
+      <h3>Personal Training, Einheit</h3>
+      <div class="price">90 € <small>pro Einheit</small></div>
+      <p>Für einzelne Termine, zum Auffrischen oder zwischendurch.</p>
+      <ul><li>60 Minuten</li><li>Draußen oder bei dir</li></ul>
+    </article>
+    <article class="offer">
+      <span class="tag">Ohne Termin</span>
+      <h3>Journal-Begleitung</h3>
+      <div class="price">59 € <small>pro Monat</small></div>
+      <p>Ich begleite dich über die App und per WhatsApp. Kein Live-Training, dafür kurze Rückmeldungen im Alltag.</p>
+      <ul><li>Monatlich kündbar: <span class="fill">bestätigen</span></li></ul>
+    </article>
+  </div>
+  <p class="note">Preise laut deiner Entscheidung vom 16.11. Freigabe zur Veröffentlichung fehlt noch. Kleinunternehmerregelung und Hinweis zur USt <span class="fill">prüfen</span>.</p>
+</div></section>
+
+<section class="where" id="wo" aria-labelledby="h-wo"><div class="wrap" style="padding-block:56px;display:grid;gap:24px">
+  <div class="two">
+    <div style="display:grid;gap:14px">
+      <p class="label">Wo</p>
+      <h2 id="h-wo">Draußen im 3. Bezirk oder bei dir zu Hause.</h2>
+      <p>Wir treffen uns dort, wo dein Alltag ohnehin stattfindet. Später auch im 2., 4. und 11. Bezirk.</p>
+      <div class="places" aria-label="Mögliche Treffpunkte"><span>Arenbergpark</span><span>Modenapark</span><span>Schweizergarten</span><span>bei dir</span></div>
+    </div>
+    <div class="weather" aria-label="Wetterregel">
+      <p class="label" style="margin-bottom:4px">Wetterregel</p>
+      <div><b>Regen</b><span>Wir gehen nach drinnen oder verschieben. Nichts wird durchgezogen.</span></div>
+      <div><b>Glätte</b><span>Kein Training auf glattem Boden. Ersatztermin innerhalb der Woche.</span></div>
+      <div><b>Hitze</b><span>Früher Termin oder Schatten. Belastung wird angepasst.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="block about" id="ueber" aria-labelledby="h-ueber"><div class="wrap">
+  <div class="two">
+    <div class="ph" role="img" aria-label="Platz für ein Foto">Foto von dir<br>draußen, im Stand<br>kein Studio-Bild</div>
+    <div style="display:grid;gap:14px">
+      <p class="label">Über mich</p>
+      <h2 id="h-ueber">Ich bin Daniel, präventiver Vitaltrainer in Wien.</h2>
+      <p><span class="fill">Zwei, drei Sätze in deinen Worten: warum du das machst, was dich selbst gehalten hat.</span></p>
+      <p>Ausbildung: <span class="fill">Abschluss und Institut eintragen, sobald bestätigt</span></p>
+      <p>Ich arbeite mit wenigen Menschen gleichzeitig, damit für jede Person Zeit bleibt.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="contact" id="kontakt" aria-labelledby="h-kontakt"><div class="wrap">
+  <div style="display:grid;gap:10px">
+    <p class="label">Kontakt</p>
+    <h2 id="h-kontakt">Erst reden wir über deinen Tag.</h2>
+    <p>Im Standortgespräch schauen wir, wo du stehst und ob das hier zu dir passt. Danach bekommst du eine klare Antwort, kein Nachhaken.</p>
+  </div>
+  <form class="c" id="cform" novalidate>
+    <label for="c-name">Vorname<input id="c-name" type="text" autocomplete="given-name"></label>
+    <label for="c-kontakt">Telefon oder E-Mail<input id="c-kontakt" type="text"></label>
+    <label for="c-wann">Wann passt es dir meistens?<select id="c-wann"><option>Früh am Morgen</option><option>Mittags</option><option>Am Abend</option><option>Am Wochenende</option></select></label>
+    <label for="c-satz">Ein Satz zu deinem Alltag (optional)<textarea id="c-satz" rows="3"></textarea></label>
+    <div><button class="btn" type="submit">Anfrage senden</button></div>
+    <p class="ok" id="c-ok" hidden>Im Entwurf wird nichts verschickt. Auf der echten Seite geht die Anfrage an <span class="fill">deine Adresse</span>.</p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Daniel · Vitaltraining · Wien</span>
+  <span>Impressum <span class="fill">ergänzen</span></span>
+  <span>Datenschutz <span class="fill">ergänzen</span></span>
+</div></footer>
+
+<script>
+(() => {
+  const STEPS = [
+    { n: "Alltag", t: "Wie war dein Tag wirklich?", d: "Wir fangen nicht mit Übungen an, sondern mit der Woche: Schlaf, Sitzen, Stress, was weh tut. Daraus ergibt sich, was heute dran ist.", k: "Ein Satz am Abend: Was hat mich heute Kraft gekostet?" },
+    { n: "Atmung", t: "Erst runterkommen, dann bewegen", d: "Ein paar Minuten ruhige Atmung im Stehen. Der Puls geht runter, die Schultern auch. Ohne das hält nichts, was danach kommt.", k: "Drei ruhige Atemzüge vor jedem Bildschirmstart." },
+    { n: "Haltung", t: "Ein Stand, der trägt", d: "Füße, Becken, Brustkorb, Kopf. Wir suchen den Stand, in dem du lange stehen und gehen kannst, ohne dich festzuhalten.", k: "Beim Zähneputzen auf beiden Füßen gleich stehen." },
+    { n: "Belastung", t: "Dosiert, nicht maximal", d: "Kraft und Ausdauer in der Menge, die du nächste Woche wiederholen kannst. Wir steigern erst, wenn es im Alltag hält.", k: "Treppen statt Lift, wenn es zwei Stockwerke oder weniger sind." },
+    { n: "Erholung", t: "Aufhören, bevor es zu viel wird", d: "Zum Schluss runterfahren und festhalten, was du mitnimmst. Ein Ziel, eine Gewohnheit, nicht mehr.", k: "Eine feste Uhrzeit, ab der der Tag ruhiger wird." },
+  ];
+  const $ = id => document.getElementById(id);
+  const ol = $("steps");
+  function show(i) {
+    const s = STEPS[i];
+    $("sd-title").textContent = s.t; $("sd-text").textContent = s.d; $("sd-take").textContent = s.k;
+    ol.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-pressed", String(j === i)));
+  }
+  STEPS.forEach((s, i) => {
+    const li = document.createElement("li");
+    const b = document.createElement("button");
+    b.type = "button"; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = '<span class="dot">' + String(i + 1) + '</span><span class="name"></span>';
+    b.querySelector(".name").textContent = s.n;
+    b.addEventListener("click", () => show(i));
+    li.append(b); ol.append(li);
+  });
+  show(0);
+
+  const WEEK = [
+    ["MO", "3 Atemzüge vor dem ersten Bildschirm", "2 Min."],
+    ["DI", "Stand beim Zähneputzen", "2 Min."],
+    ["MI", "Einheit mit mir, draußen", "60 Min.", true],
+    ["DO", "Zwei Stockwerke zu Fuß", "3 Min."],
+    ["FR", "Ein Satz: Was hat Kraft gekostet?", "1 Min."],
+    ["SA", "Ein längerer Spaziergang, eigenes Tempo", "30 Min."],
+    ["SO", "Pause. Wirklich.", "–"],
+  ];
+  $("week").append(...WEEK.map(([d, t, m, unit]) => {
+    const el = document.createElement("div"); el.className = "day" + (unit ? " unit" : "");
+    el.innerHTML = '<span class="d"></span><p></p><span class="min"></span>';
+    el.children[0].textContent = d; el.children[1].textContent = t; el.children[2].textContent = m;
+    return el;
+  }));
+
+  $("cform").addEventListener("submit", e => { e.preventDefault(); $("c-ok").hidden = false; });
+})();
+</script>

@@ -1,0 +1,9 @@
+---
+const lines = Array.from({length: 125}, (_, i) => 
+  `rotate(${i * 2.88}) translate(112 0) rotate(${i * 1.44})`
+);
+---
+<figure><svg viewBox="-350 -385 700 790" role="img" aria-label="Goldene Linien bilden eine räumliche Schleife, die sich öffnet und verdichtet">
+<g fill="none" stroke="#ebcc91" stroke-width="1.15" opacity=".84" transform="rotate(-35)">
+{lines.map(transform => <ellipse rx="198" ry="76" transform={transform} />)}
+</g></svg><figcaption>Fig. 01 &nbsp; / &nbsp; Spannung und Lösung</figcaption></figure>

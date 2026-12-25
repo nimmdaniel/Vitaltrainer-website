@@ -1,0 +1,15 @@
+---
+import { site } from '../site';
+const mail = `mailto:${site.email}?subject=${encodeURIComponent('Erstgespräch · ' + site.title)}`;
+---
+<section id="kontakt" class="dark">
+  <div>
+    <small>03 &nbsp; / &nbsp; Kontakt</small>
+    <h2>Lernen wir uns kennen.</h2>
+  </div>
+  <div>
+    <p>Was möchtest du im Alltag oder im Sport wieder mit mehr Leichtigkeit tun? Schreib mir ein paar Zeilen und sag mir, wann du Zeit hast. Ich melde mich mit einem Terminvorschlag.</p>
+    <a class="btn" href={mail}>Erstgespräch anfragen ↗</a>
+    <p>{site.email}</p>
+  </div>
+</section>

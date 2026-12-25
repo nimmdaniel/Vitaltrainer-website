@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+import Artwork from '../components/Artwork.astro';
+import Contact from '../components/Contact.astro';
+import { site } from '../site';
+---
+<Page>
+  <section class="hero">
+    <div>
+      <small>{site.title} · {site.city}</small>
+      <h1>Bewohne<br /><em>deinen Körper.</em></h1>
+      <p>Persönliches Training in Wien für alle, die stärker werden und sich in ihrer Bewegung wieder zu Hause fühlen wollen.</p>
+      <a class="btn" href="#kontakt">Zum Erstgespräch <span>↘</span></a>
+    </div>
+    <Artwork />
+  </section>
+  <section id="idee">
+    <div>
+      <small>01 &nbsp; / &nbsp; Philosophie</small>
+      <h2>Kraft, die du im Alltag spürst.</h2>
+    </div>
+    <div>
+      <p>Vielleicht sitzt du tagsüber viel und merkst erst am Abend, wie angespannt du bist. Vielleicht trainierst du regelmäßig und fragst dich, warum sich deine Bewegungen trotzdem schwer anfühlen.</p>
+      <p>Im Einzeltraining nehmen wir uns Zeit für das, was dir wichtig ist. Das kann ein langer Tag auf dem Wasser sein oder einfach der Wunsch, dich nach der Arbeit noch gern zu bewegen.</p>
+    </div>
+  </section>
+  <section id="begleitung">
+    <div>
+      <small>02 &nbsp; / &nbsp; {site.name}</small>
+      <h2>Dein Training.<br /><em>Dein Tempo.</em></h2>
+      <p>Ich bin Daniel. Vom Windsurfen am Neusiedler See kenne ich das Gefühl, wenn eine anstrengende Bewegung plötzlich leicht wird. Diese Erfahrung prägt meinen Blick auf Krafttraining und meine Ausbildung zum präventiven Vitaltrainer.</p>
+    </div>
+    <div>
+      <div class="row"><b>Erstgespräch</b><span>Wir klären, was du erreichen willst und ob die Begleitung zu dir passt.</span></div>
+      <div class="row"><b>Einzeltraining</b><span>Wir treffen uns in Wien. Die Einheit richtet sich nach deiner Erfahrung und Tagesform.</span></div>
+      <div class="row"><b>Im Alltag</b><span>Beim nächsten Treffen besprechen wir, was sich für dich verändert hat.</span></div>
+    </div>
+  </section>
+  <Contact />
+</Page>
