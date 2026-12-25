@@ -25,12 +25,3 @@
 [submodule "_sites/vitalos-dashboard"]
 	path = _sites/vitalos-dashboard
 	url = https://github.com/nimmdaniel/vitalos-dashboard.git
-[submodule "_sites/vitalos-ceo-dashboard"]
-	path = _sites/vitalos-ceo-dashboard
-	url = https://github.com/nimmdaniel/vitalos-ceo-dashboard.git
-[submodule "_sites/vitalos-cpo-dashboard"]
-	path = _sites/vitalos-cpo-dashboard
-	url = https://github.com/nimmdaniel/vitalos-cpo-dashboard.git
-[submodule "_sites/vitalos-cto-dashboard"]
-	path = _sites/vitalos-cto-dashboard
-	url = https://github.com/nimmdaniel/vitalos-cto-dashboard.git
