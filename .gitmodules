@@ -1,3 +1,9 @@
 [submodule "produkte/the-fire"]
 	path = produkte/the-fire
 	url = https://github.com/nimmdaniel/the-fire-4x4-transformation.git
+[submodule "_sites/somatic"]
+	path = _sites/somatic
+	url = https://github.com/nimmdaniel/somatic.git
+[submodule "_sites/trainingsstart"]
+	path = _sites/trainingsstart
+	url = https://github.com/nimmdaniel/trainingsstart.git
