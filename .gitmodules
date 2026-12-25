@@ -4,9 +4,9 @@
 [submodule "_sites/somatic"]
 	path = _sites/somatic
 	url = https://github.com/nimmdaniel/somatic.git
-[submodule "_sites/trainingsstart"]
-	path = _sites/trainingsstart
-	url = https://github.com/nimmdaniel/trainingsstart.git
 [submodule "produkte/neustart12"]
 	path = produkte/neustart12
 	url = https://github.com/nimmdaniel/neustart12.git
+[submodule "produkte/trainingsstart"]
+	path = produkte/trainingsstart
+	url = https://github.com/nimmdaniel/trainingsstart.git
