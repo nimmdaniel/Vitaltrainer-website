@@ -10,3 +10,27 @@
 [submodule "produkte/trainingsstart"]
 	path = produkte/trainingsstart
 	url = https://github.com/nimmdaniel/trainingsstart.git
+[submodule "_sites/naturtrainer"]
+	path = _sites/naturtrainer
+	url = https://github.com/nimmdaniel/naturtrainer.git
+[submodule "_sites/landingpage"]
+	path = _sites/landingpage
+	url = https://github.com/nimmdaniel/landingpage.git
+[submodule "_sites/vitalos-public"]
+	path = _sites/vitalos-public
+	url = https://github.com/nimmdaniel/vitalos-public.git
+[submodule "_sites/vitalos-smart-logging"]
+	path = _sites/vitalos-smart-logging
+	url = https://github.com/nimmdaniel/vitalos-smart-logging.git
+[submodule "_sites/vitalos-dashboard"]
+	path = _sites/vitalos-dashboard
+	url = https://github.com/nimmdaniel/vitalos-dashboard.git
+[submodule "_sites/vitalos-ceo-dashboard"]
+	path = _sites/vitalos-ceo-dashboard
+	url = https://github.com/nimmdaniel/vitalos-ceo-dashboard.git
+[submodule "_sites/vitalos-cpo-dashboard"]
+	path = _sites/vitalos-cpo-dashboard
+	url = https://github.com/nimmdaniel/vitalos-cpo-dashboard.git
+[submodule "_sites/vitalos-cto-dashboard"]
+	path = _sites/vitalos-cto-dashboard
+	url = https://github.com/nimmdaniel/vitalos-cto-dashboard.git

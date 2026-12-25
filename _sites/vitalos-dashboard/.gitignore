@@ -1,8 +1,0 @@
-node_modules/
-dist/
-
-# Backups — nicht anlegen, nicht tracken
-*.bak
-*.bak*
-*.bak[0-9]*
-*.pre3.bak
