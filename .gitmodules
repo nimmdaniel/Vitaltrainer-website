@@ -1,3 +1,6 @@
 [submodule "produkte/the-fire"]
 	path = produkte/the-fire
 	url = https://github.com/nimmdaniel/the-fire-4x4-transformation.git
+[submodule "produkte/neustart12"]
+	path = produkte/neustart12
+	url = https://github.com/nimmdaniel/neustart12.git
