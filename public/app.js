@@ -47,10 +47,6 @@ contactForm?.addEventListener("focusin", () => {
   track("contact_form_start");
   trackPH("contact_started", { form: "kontakt" });
 }, { once: true });
-// Für den Newsletter ist die E-Mail Pflicht, sonst nicht.
-contactForm?.newsletter?.addEventListener("change", () => {
-  contactForm.email.required = contactForm.newsletter.checked;
-});
 // Herkunft der Anfrage ohne Cookies: UTM-Quelle oder verweisende Website, sonst "direkt".
 const requestSource = () => {
   const utm = new URLSearchParams(location.search).get("utm_source");
