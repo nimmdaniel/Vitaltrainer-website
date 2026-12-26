@@ -59,6 +59,36 @@
    "source": "/angebot",
    "destination": "/angebote",
    "type": 301
+  },
+  {
+   "source": "/neustart-12",
+   "destination": "/neustart",
+   "type": 301
+  },
+  {
+   "source": "/angebote/neustart",
+   "destination": "/neustart",
+   "type": 301
+  },
+  {
+   "source": "/angebote/neustart-12",
+   "destination": "/neustart",
+   "type": 301
+  },
+  {
+   "source": "/angebote/waschbrettbauch",
+   "destination": "/waschbrettbauch",
+   "type": 301
+  },
+  {
+   "source": "/sixpack",
+   "destination": "/waschbrettbauch",
+   "type": 301
+  },
+  {
+   "source": "/angebote/trainingsstart",
+   "destination": "/trainingsstart",
+   "type": 301
   }
  ],
  "headers": [

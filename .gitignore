@@ -16,3 +16,6 @@ dist-landingpage/
 # THE-FIRE Seite wird zur Build-Zeit aus dem Submodul produkte/the-fire/ kopiert
 /src/pages/produkte/the-fire/
 /public/produkte/the-fire/
+public/neustart/
+public/trainingsstart/
+public/waschbrettbauch/

@@ -1,6 +1,30 @@
 [submodule "produkte/the-fire"]
 	path = produkte/the-fire
 	url = https://github.com/nimmdaniel/the-fire-4x4-transformation.git
+[submodule "_sites/somatic"]
+	path = _sites/somatic
+	url = https://github.com/nimmdaniel/somatic.git
 [submodule "produkte/neustart12"]
 	path = produkte/neustart12
 	url = https://github.com/nimmdaniel/neustart12.git
+[submodule "produkte/trainingsstart"]
+	path = produkte/trainingsstart
+	url = https://github.com/nimmdaniel/trainingsstart.git
+[submodule "_sites/naturtrainer"]
+	path = _sites/naturtrainer
+	url = https://github.com/nimmdaniel/naturtrainer.git
+[submodule "_sites/landingpage"]
+	path = _sites/landingpage
+	url = https://github.com/nimmdaniel/landingpage.git
+[submodule "_sites/vitalos-public"]
+	path = _sites/vitalos-public
+	url = https://github.com/nimmdaniel/vitalos-public.git
+[submodule "_sites/vitalos-smart-logging"]
+	path = _sites/vitalos-smart-logging
+	url = https://github.com/nimmdaniel/vitalos-smart-logging.git
+[submodule "_sites/vitalos-dashboard"]
+	path = _sites/vitalos-dashboard
+	url = https://github.com/nimmdaniel/vitalos-dashboard.git
+[submodule "produkte/waschbrettbauch"]
+	path = produkte/waschbrettbauch
+	url = https://github.com/nimmdaniel/sixpack-landing.git

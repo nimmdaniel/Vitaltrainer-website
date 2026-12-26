@@ -9,6 +9,10 @@ const errors = [];
 
 for (const page of corePages) {
   const h = await read(page);
+  const contact = h.match(/<form\b[^>]*id="contact-form"[^>]*>[\s\S]*?<\/form>/)?.[0];
+  if (contact && !/<input\b(?=[^>]*name="email")(?=[^>]*type="email")(?=[^>]*\srequired\b)[^>]*>/.test(contact)) {
+    errors.push(`${page}: Kontaktformular braucht eine verpflichtende E-Mail-Adresse`);
+  }
   for (const needle of ['src="/app.js"', 'src="/consent.js"', 'href="/impressum.html"', 'href="/datenschutz.html"']) {
     if (!h.includes(needle)) errors.push(`${page}: ${needle} fehlt`);
   }

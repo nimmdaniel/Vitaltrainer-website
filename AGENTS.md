@@ -6,7 +6,7 @@ Dieses Repo ist die **Deploy-Quelle** der Vitaltrainer-Website. **Live-SOT bleib
 
 **Cloudflare Pages parallel (Landing `daniel-nimmrichter`):** Output `dist-landingpage` (gleiche Quelle wie Firebase-Site `daniel-nimmrichter`). `wrangler.toml` + `_redirects`/`_headers` aus dem Build. CLI: `npm run deploy:cloudflare`. Firebase Hosting für die Landing bleibt parallel.
 
-**Domain `daniel-nimmrichter.at` → Cloudflare (2026-12-01):** Zone + Pages-Custom-Domains (Apex + `www`) + CNAME → `daniel-nimmrichter.pages.dev` sind angelegt. Alter Firebase-Versuch hing an SSL-SAN-Mismatch (`CN=firebaseapp.com` trotz A→Firebase-IP). **Offen:** Nameserver beim Registrar (hostdomains) von `ns1–4.hostdomains.net` auf Cloudflare umstellen: `june.ns.cloudflare.com` + `rene.ns.cloudflare.com`. Danach Zone aktiv, Zertifikat/Verification selbst.
+**Domain `daniel-nimmrichter.at` → Cloudflare:** Nameserver liegen bei Cloudflare (`june.ns.cloudflare.com` + `rene.ns.cloudflare.com`), Pages-Custom-Domains (Apex + `www`) zeigen auf `daniel-nimmrichter.pages.dev`.
 
 Die Seiten liegen direkt in `public/` (früher per GPT-Sync aus dem Vault `Vitaltrainer/website/` importiert; `scripts/import-gpt-packages.mjs` und der `sync-from-gpt.yml`-Workflow wurden entfernt).
 
