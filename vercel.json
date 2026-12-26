@@ -111,6 +111,16 @@
       "permanent": true
     },
     {
+      "source": "/angebote/waschbrettbauch",
+      "destination": "/waschbrettbauch",
+      "permanent": true
+    },
+    {
+      "source": "/sixpack",
+      "destination": "/waschbrettbauch",
+      "permanent": true
+    },
+    {
       "source": "/angebote/trainingsstart",
       "destination": "/trainingsstart",
       "permanent": true

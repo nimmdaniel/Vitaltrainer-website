@@ -62,6 +62,22 @@ jobs:
           } >> ~/.ssh/config
           git config submodule."produkte/trainingsstart".url git@github.com-trainingsstart:nimmdaniel/trainingsstart.git
           git submodule update --init -- produkte/trainingsstart
+      - name: Init waschbrettbauch submodule (read-only deploy key)
+        env:
+          WASCHBRETTBAUCH_KEY: ${{ secrets.WASCHBRETTBAUCH_SUBMODULE_KEY }}
+        run: |
+          printf '%s\n' "$WASCHBRETTBAUCH_KEY" > ~/.ssh/waschbrettbauch_key
+          chmod 600 ~/.ssh/waschbrettbauch_key
+          {
+            echo "Host github.com-waschbrettbauch"
+            echo "  HostName github.com"
+            echo "  User git"
+            echo "  IdentityFile ~/.ssh/waschbrettbauch_key"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking accept-new"
+          } >> ~/.ssh/config
+          git config submodule."produkte/waschbrettbauch".url git@github.com-waschbrettbauch:nimmdaniel/sixpack-landing.git
+          git submodule update --init -- produkte/waschbrettbauch
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22

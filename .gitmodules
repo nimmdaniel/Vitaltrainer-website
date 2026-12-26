@@ -25,3 +25,6 @@
 [submodule "_sites/vitalos-dashboard"]
 	path = _sites/vitalos-dashboard
 	url = https://github.com/nimmdaniel/vitalos-dashboard.git
+[submodule "produkte/waschbrettbauch"]
+	path = produkte/waschbrettbauch
+	url = https://github.com/nimmdaniel/sixpack-landing.git
