@@ -29,6 +29,7 @@ Die alte URL `/vitalos.html` läuft per 301-Redirect auf `/vitalos/` (siehe `fir
 - Auf **Core-Seiten** müssen bleiben: Fußzeile mit Impressum/Datenschutz, `<script type="module" src="/app.js">` und `<script type="module" src="/consent.js">`.
 - Kontaktformular (`#contact-form`, gleiche GAS-`action`-URL) nicht entfernen; Double-Opt-in ohne iframe. Die Webapp-URL im `action` ist die GAS-Deployment-ID (`update-deployment`, nicht neu anlegen).
 - Keine externen Ressourcen in Core-Seiten (Schriften unter `/assets/fonts/`), keine Secrets/Keys committen.
+- Eine Alternative ist eine zusätzliche Möglichkeit, kein Ersatz. Wenn es mehrere Varianten gibt, daraus keine Auswahlfrage und keine offene Owner-Entscheidung machen.
 - Vor dem Commit: `npm run check` muss grün sein.
 - Änderungen unter `gas/` werden per CI mit clasp deployt (`scripts/deploy-gas.sh`).
 
