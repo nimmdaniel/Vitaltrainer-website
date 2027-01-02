@@ -25,3 +25,6 @@
 [submodule "produkte/waschbrettbauch"]
 	path = produkte/waschbrettbauch
 	url = https://github.com/nimmdaniel/sixpack-landing.git
+[submodule "angebote/own-your-training"]
+	path = angebote/own-your-training
+	url = https://github.com/nimmdaniel/own-your-training.git
