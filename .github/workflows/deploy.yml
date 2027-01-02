@@ -16,15 +16,12 @@ concurrency:
   cancel-in-progress: false
 
 permissions:
-  contents: read
+  # write: Build-Ergebnis auf den Branch cf-pages pushen (Cloudflare Pages baut von dort)
+  contents: write
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    env:
-      # Cloudflare Pages (vitaltrainer.pages.dev) per Direct Upload; CF-Git-Builds sind aus,
-      # weil der CF-Builder die privaten Submodule nicht klonen kann. Ohne Secret wird übersprungen.
-      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Init the-fire submodule (read-only deploy key)
@@ -115,9 +112,14 @@ jobs:
             --project daniel-vitaltrainer --non-interactive
           rm -f "$key"
 
-      - name: Deploy Cloudflare Pages
-        if: env.HAS_CF_TOKEN == 'true'
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: 4debbe4fd5f05410ff3be2023e1f825d
-        run: npx --yes wrangler@4.156.0 pages deploy dist --project-name vitaltrainer --branch main --commit-dirty=true
+      # Cloudflare Pages (vitaltrainer.pages.dev) ist per Git an diesen Branch gebunden.
+      # Er enthält nur das fertige dist/ ohne Submodule, die der CF-Builder nicht klonen kann.
+      - name: Publish dist to cf-pages branch
+        run: |
+          cd dist
+          git init -q -b cf-pages
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Build ${GITHUB_SHA::7}"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" cf-pages
+          rm -rf .git
