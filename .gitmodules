@@ -13,9 +13,6 @@
 [submodule "_sites/naturtrainer"]
 	path = _sites/naturtrainer
 	url = https://github.com/nimmdaniel/naturtrainer.git
-[submodule "_sites/landingpage"]
-	path = _sites/landingpage
-	url = https://github.com/nimmdaniel/landingpage.git
 [submodule "_sites/vitalos-public"]
 	path = _sites/vitalos-public
 	url = https://github.com/nimmdaniel/vitalos-public.git
