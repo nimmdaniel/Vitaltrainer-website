@@ -1,0 +1,5 @@
+DM Sans (c) The DM Sans Project Authors, Manrope (c) The Manrope Project Authors
+und Inter (c) The Inter Project Authors.
+Alle unter der SIL Open Font License 1.1: https://openfontlicense.org
+Bezogen über Google Fonts, Subset "latin", als variable woff2 selbst gehostet.
+Inter nur auf der Gym-Check-Seite (Vorschlag Flyerfarben).
