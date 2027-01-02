@@ -21,6 +21,10 @@ permissions:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    env:
+      # Cloudflare Pages (vitaltrainer.pages.dev) per Direct Upload; CF-Git-Builds sind aus,
+      # weil der CF-Builder die privaten Submodule nicht klonen kann. Ohne Secret wird übersprungen.
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Init the-fire submodule (read-only deploy key)
@@ -110,3 +114,10 @@ jobs:
             npx --yes firebase-tools@15.34.0 deploy --only hosting:daniel-vitaltrainer \
             --project daniel-vitaltrainer --non-interactive
           rm -f "$key"
+
+      - name: Deploy Cloudflare Pages
+        if: env.HAS_CF_TOKEN == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 4debbe4fd5f05410ff3be2023e1f825d
+        run: npx --yes wrangler@4.156.0 pages deploy dist --project-name vitaltrainer --branch main --commit-dirty=true
