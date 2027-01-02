@@ -63,7 +63,9 @@ if (await updateJson("firebase.hosting.json", 1, (j) => {
 
 // vercel.json: type -> permanent
 if (await updateJson("vercel.json", 2, (j) => {
-  j.redirects = redirects.map((r) => ({ source: r.source, destination: r.destination, permanent: r.type === 301 }));
+  // Vercel nutzt path-to-regexp statt Firebase-Globs: "/x/**" -> "/x/:path*"
+  const toVercel = (src) => src.replace(/\/\*\*$/, "/:path*");
+  j.redirects = redirects.map((r) => ({ source: toVercel(r.source), destination: r.destination, permanent: r.type === 301 }));
 })) changed.push("vercel.json");
 
 if (checkOnly) {
