@@ -24,6 +24,18 @@ for (const repo of await readdir(submoduleRoot)) {
   }
 }
 
+// 0b. Angebotsseiten aus angebote/<repo>/ (z. B. own-your-training, Pre-Funnel zu THE FIRE)
+//     -> public/angebote/<repo>/, ohne .git und Markdown
+const angeboteRoot = resolve(root, "angebote");
+for (const repo of await readdir(angeboteRoot).catch(() => [])) {
+  const dest = resolve(root, "public/angebote", repo);
+  await rm(dest, { recursive: true, force: true });
+  await cp(resolve(angeboteRoot, repo), dest, {
+    recursive: true,
+    filter: (src) => !src.split("/").pop().startsWith(".") && !src.endsWith(".md"),
+  });
+}
+
 // 1. Astro-Build (statischer Output nach dist/)
 const astro = spawnSync(process.execPath, [resolve(root, "node_modules/astro/bin/astro.mjs"), "build"], {
   cwd: root,

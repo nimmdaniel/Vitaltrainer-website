@@ -83,6 +83,22 @@ jobs:
           } >> ~/.ssh/config
           git config submodule."produkte/waschbrettbauch".url git@github.com-waschbrettbauch:nimmdaniel/sixpack-landing.git
           git submodule update --init -- produkte/waschbrettbauch
+      - name: Init own-your-training submodule (read-only deploy key)
+        env:
+          OWN_YOUR_TRAINING_KEY: ${{ secrets.OWN_YOUR_TRAINING_SUBMODULE_KEY }}
+        run: |
+          printf '%s\n' "$OWN_YOUR_TRAINING_KEY" > ~/.ssh/own_your_training_key
+          chmod 600 ~/.ssh/own_your_training_key
+          {
+            echo "Host github.com-own-your-training"
+            echo "  HostName github.com"
+            echo "  User git"
+            echo "  IdentityFile ~/.ssh/own_your_training_key"
+            echo "  IdentitiesOnly yes"
+            echo "  StrictHostKeyChecking accept-new"
+          } >> ~/.ssh/config
+          git config submodule."angebote/own-your-training".url git@github.com-own-your-training:nimmdaniel/own-your-training.git
+          git submodule update --init -- angebote/own-your-training
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
